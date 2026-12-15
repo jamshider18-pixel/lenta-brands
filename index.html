@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tayyor brendlar</title>
+<meta name="claude:search" content="Telegram Mini App catalog of 50 ready-made brands for clothing, beauty, food and handmade businesses across four markets. Each card shows a generated logo preview with a watermark, niche and status; a brand page shows colours, ribbon and tag mockups and its tier (Basic, Premium or Top), what the tier includes, an optional first print batch and a reserve button. Works in Uzbek and Russian. Similar to a marketplace or brand shop.">
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:var(--tg-theme-bg-color,light-dark(#ffffff,#16181c));--bg2:var(--tg-theme-secondary-bg-color,light-dark(#f2f2f4,#0f1013));--ink:var(--tg-theme-text-color,light-dark(#141416,#f2f2f4));--muted:var(--tg-theme-hint-color,light-dark(#62626b,#9a9aa3));--acc:var(--tg-theme-button-color,light-dark(#1f1f24,#f2f2f4));--acc-ink:var(--tg-theme-button-text-color,light-dark(#ffffff,#141416));--line:light-dark(#e3e3e7,#2a2c31)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg2);color:var(--ink);font:16px/1.5 Onest,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{background:var(--bg);padding:18px 16px 14px;position:sticky;top:0;z-index:5;border-bottom:1px solid var(--line)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+h1{margin:0;font-size:26px;line-height:1.1;font-weight:700}
+.lang{display:flex;background:var(--bg2);border-radius:10px;padding:3px}
+.lang button{border:0;background:none;padding:6px 10px;border-radius:8px;font-size:14px;font-weight:600;min-height:34px}
+.lang button[aria-pressed=true]{background:var(--bg);box-shadow:0 1px 2px #0002}
+.sub{margin:6px 0 12px;color:var(--muted);font-size:14px}
+#q{width:100%;font-size:16px;padding:11px 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg2);color:var(--ink)}
+.chips{display:flex;gap:8px;overflow-x:auto;margin-top:10px;padding-bottom:2px;scrollbar-width:none}
+.chips button{flex:none;border:1px solid var(--line);background:var(--bg);border-radius:20px;padding:7px 14px;font-size:14px;min-height:38px}
+.chips button[aria-pressed=true]{background:var(--acc);color:var(--acc-ink);border-color:var(--acc)}
+.tiers{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:var(--bg2);border-radius:12px;padding:3px;margin-top:10px}
+.tiers button{border:0;background:none;border-radius:9px;min-height:38px;font-size:14px;font-weight:600}
+.tiers button[aria-pressed=true]{background:var(--bg);box-shadow:0 1px 2px #0002}
+</style>
+<header>
+  <div class="top"><h1 id="t-title">Tayyor brendlar</h1>
+    <div class="lang" role="group" aria-label="Til / Язык"><button id="l-uz" aria-pressed="true">UZ</button><button id="l-ru" aria-pressed="false">RU</button></div>
+  </div>
+  <p class="sub" id="t-sub">Biznesingiz uchun tayyor brend: nom, logotip va brendbuk — bir kunda. Har bir brend yagona nusxada.</p>
+  <label for="q" style="position:absolute;left:-9999px" id="t-search-l">Qidirish</label>
+  <input id="q" type="search" placeholder="Qidirish" autocomplete="off">
+  <div class="chips" id="mk" style="margin-top:10px"></div>
+  <div class="tiers" id="tiers" role="group" aria-label="Daraja / Уровень"></div>
+  <div class="chips" id="chips"></div>
+</header>
+
+<style>
+main{padding:14px 16px 32px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.card{border:0;padding:0;text-align:left;background:var(--bg);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.card[data-st=sold]{opacity:.55}
+.meta{padding:10px 12px 12px;display:flex;flex-direction:column;gap:2px}
+.meta b{font-size:15px}
+.meta span{font-size:13px;color:var(--muted);line-height:1.35}
+.meta i{font-style:normal;font-size:14px;font-weight:600;margin-top:4px}
+.pv{position:relative;aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6%;overflow:hidden}
+.pv svg{width:38%;height:auto}
+.pv .nm{font-size:clamp(15px,6.5cqw,40px);letter-spacing:.22em;margin-right:-.22em;text-transform:uppercase}
+.pv{container-type:inline-size}
+.pv img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.mock{width:100%;height:auto;border-radius:12px;display:block}
+.pv .wm{position:absolute;inset:-40%;transform:rotate(-24deg);display:flex;flex-direction:column;justify-content:space-around;pointer-events:none;font:700 clamp(9px,4cqw,22px)/1 Onest,sans-serif;letter-spacing:.2em;white-space:nowrap;opacity:.14}
+.badge{position:absolute;top:8px;left:8px;font:600 12px/1 Onest,sans-serif;padding:6px 9px;border-radius:20px;background:#fff;color:#141416}
+.badge[data-st=reserved]{background:#ffd98a}.badge[data-st=sold]{background:#141416;color:#fff}
+.tier{position:absolute;top:8px;right:8px;font:700 11px/1 Onest,sans-serif;letter-spacing:.06em;padding:6px 8px;border-radius:20px;background:#ffffffe6;color:#141416}
+.tier[data-t=top]{background:#141416;color:#e9c46a}
+.frame{position:absolute;inset:6%;border:1px solid;pointer-events:none}.frame::after{content:"";position:absolute;inset:4px;border:1px solid;border-color:inherit;opacity:.6}
+.empty{text-align:center;color:var(--muted);padding:40px 0}
+.foot{color:var(--muted);font-size:13px;margin-top:18px;text-align:center}
+</style>
+<main>
+  <div class="grid" id="grid"><p class="empty" id="loading">Yuklanmoqda…</p></div>
+  <p class="foot" id="t-foot">Logotip ko'rinishlari — namuna. Asl fayllar to'lovdan keyin beriladi.</p>
+</main>
+
+<style>
+#sheet{position:fixed;inset:0;background:var(--bg);z-index:10;overflow-y:auto;display:none}
+#sheet[data-open]{display:block}
+.sh-bar{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:8px;padding:8px 8px;background:var(--bg);border-bottom:1px solid var(--line)}
+.sh-bar button{border:0;background:none;min-height:44px;padding:0 10px;font-weight:600;font-size:15px}
+.sh-in{max-width:620px;margin:0 auto;padding:0 0 120px}
+.sh-in .pv .nm{font-size:clamp(28px,8cqw,56px)}
+.sec{padding:16px}
+.sec h2{margin:0 0 4px;font-size:28px;line-height:1.1}
+.slog{margin:0 0 6px;font-size:17px;font-style:italic;color:var(--muted)}
+.sec h3{margin:0 0 10px;font-size:15px}
+.dots{display:flex;gap:10px}
+.dots span{width:44px;height:44px;border-radius:50%;border:1px solid var(--line)}
+.rib{box-shadow:inset 0 0 0 1px var(--line);height:44px;display:flex;align-items:center;justify-content:space-around;overflow:hidden;border-radius:3px;margin-bottom:10px}
+.rib span{letter-spacing:.24em;font-size:14px;white-space:nowrap}
+.tags{display:flex;gap:12px;align-items:flex-end}
+.tag{box-shadow:inset 0 0 0 1px var(--line);width:110px;height:170px;border-radius:8px;display:flex;flex-direction:column;align-items:center;padding:14px 8px;gap:18px}
+.tag i{width:10px;height:10px;border-radius:50%;background:var(--bg)}
+.tag svg{width:44px}
+.tag b{font-weight:400;font-size:14px;letter-spacing:.2em}
+.lbl{flex:1;height:64px;display:flex;align-items:center;justify-content:center;font-size:17px;letter-spacing:.22em}
+.price{font-size:28px;font-weight:700;margin:2px 0 10px}
+.incl{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px}
+.up{margin-top:12px;font-size:14px;color:var(--muted)}
+.up button{border:0;background:none;padding:0;color:var(--ink);text-decoration:underline;font-weight:600;min-height:32px}
+.pk{display:flex;flex-direction:column;gap:8px}
+.pk label{display:flex;gap:12px;align-items:flex-start;padding:14px;border:1.5px solid var(--line);border-radius:14px;cursor:pointer}
+.pk label:has(input:checked){border-color:var(--acc)}
+.pk input{width:20px;height:20px;margin:2px 0 0;accent-color:var(--acc);flex:none}
+.pk div{flex:1;display:flex;flex-direction:column}
+.pk b{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.pk span{font-size:14px;color:var(--muted)}
+.note{font-size:14px;color:var(--muted);margin:12px 0 0}
+.cta{position:fixed;left:0;right:0;bottom:0;padding:12px 16px calc(12px + env(safe-area-inset-bottom,0px));background:var(--bg);border-top:1px solid var(--line);z-index:11;display:none}
+#sheet[data-open] + .cta{display:block}
+.cta button{width:100%;max-width:620px;display:block;margin:0 auto;border:0;border-radius:14px;min-height:52px;background:var(--acc);color:var(--acc-ink);font-weight:700;font-size:16px}
+.cta button:disabled{opacity:.45;cursor:default}
+#msg{position:fixed;inset:auto 16px 90px;z-index:12;background:var(--ink);color:var(--bg);padding:14px 16px;border-radius:14px;font-size:14px;display:none;max-width:588px;margin:0 auto}
+#msg[data-open]{display:block}
+</style>
+<div id="sheet" role="dialog" aria-modal="true" aria-labelledby="d-name">
+  <div class="sh-bar"><button id="back">‹ <span id="t-back">Orqaga</span></button></div>
+  <div class="sh-in" id="detail"></div>
+</div>
+<div class="cta"><button id="buy">Bron qilish</button></div>
+<div id="msg" role="status"></div>
+
+<script>
+{
+const T={
+uz:{title:"Tayyor brendlar",sub:"Biznesingiz uchun tayyor brend: nom, logotip va brendbuk — bir kunda. Har bir brend yagona nusxada.",search:"Qidirish",foot:"Logotip ko'rinishlari — namuna. Asl fayllar to'lovdan keyin beriladi.",back:"Orqaga",cur:"so'm",from:"dan",
+cats:{all:"Barchasi",women:"Ayollar",kids:"Bolalar",men:"Erkaklar",festive:"Bayram",unisex:"Hamma uchun",beauty:"Go'zallik",food:"Taom va kafe",handmade:"Qo'l mehnati"},
+mk:{all:"Barcha bozorlar",UZ:"O'zbekiston",RU:"Rossiya",EU:"Yevropa",US:"AQSh"},
+st:{available:"Sotuvda",reserved:"Bron qilingan",sold:"Sotilgan"},
+idea:"Brend g'oyasi",colors:"Ranglar",onprod:"Mahsulotda",incl:"Nima kiradi",extra:"Qo'shimcha",level:"Daraja",tierAll:"Hammasi",upTxt:"Boshqa darajadagi brendlar:",
+note:"Bron 48 soat amal qiladi. Oldindan to'lov — 50 000 so'm, umumiy narxdan ayiriladi. Sotilgan brend boshqa hech kimga sotilmaydi.",
+buy:"Bron qilish",unavail:"Bu brend mavjud emas",empty:"Hech narsa topilmadi",loadErr:"Katalogni yuklab bo'lmadi. Keyinroq urinib ko'ring.",
+outside:"Bron hozircha mavjud emas.",outside2:"Bron uchun Telegram'da yozing:"},
+ru:{title:"Готовые бренды",sub:"Готовый бренд для вашего бизнеса: название, логотип и брендбук — за один день. Каждый бренд в одном экземпляре.",search:"Поиск",foot:"Превью логотипов — образец. Исходные файлы выдаются после оплаты.",back:"Назад",cur:"сум",from:"от",
+cats:{all:"Все",women:"Женщины",kids:"Дети",men:"Мужчины",festive:"Праздник",unisex:"Для всех",beauty:"Красота",food:"Еда и кафе",handmade:"Хендмейд"},
+mk:{all:"Все рынки",UZ:"Узбекистан",RU:"Россия",EU:"Европа",US:"США"},
+st:{available:"В продаже",reserved:"Забронирован",sold:"Продан"},
+idea:"Идея бренда",colors:"Цвета",onprod:"На продукции",incl:"Что входит",extra:"Дополнительно",level:"Уровень",tierAll:"Все",upTxt:"Бренды другого уровня:",
+note:"Бронь действует 48 часов. Предоплата — 50 000 сум, засчитывается в стоимость. Проданный бренд больше никому не продаётся.",
+buy:"Забронировать",unavail:"Этот бренд недоступен",empty:"Ничего не найдено",loadErr:"Не удалось загрузить каталог. Попробуйте позже.",
+outside:"Бронь пока недоступна.",outside2:"Для брони напишите в Telegram:"}};
+
+const tg=window.Telegram&&window.Telegram.WebApp;
+const inTg=!!(tg&&tg.initData);
+if(tg){try{tg.ready();tg.expand()}catch(e){}}
+
+let lang="uz",cat="all",tier="all",mkt="all",q="",data={contact:"",tiers:[],addon:null,brands:[]},cur=null,addon=false;
+try{const s=localStorage.getItem("lb-lang");if(s==="ru"||s==="uz")lang=s}catch(e){}
+if(lang==="uz"&&tg&&tg.initDataUnsafe&&tg.initDataUnsafe.user&&tg.initDataUnsafe.user.language_code==="ru")lang="ru";
+
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const col=s=>/^#[0-9a-fA-F]{3,8}$/.test(s)?s:"#888888";
+const fam=s=>String(s).replace(/[^A-Za-z ]/g,"");
+const money=n=>Number(n).toLocaleString("ru-RU").replace(/ /g," ");
+const t=()=>T[lang];
+
+const SH={circle:'<circle cx="50" cy="50" r="44"/>',square:'<rect x="8" y="8" width="84" height="84" rx="4"/>',diamond:'<path d="M50 4 96 50 50 96 4 50Z"/>',arch:'<path d="M12 94V48a38 38 0 0 1 76 0v46Z"/>'};
+function mark(b,c){const s=SH[b.mark]||SH.circle;
+return '<svg viewBox="0 0 100 100" aria-hidden="true" fill="none" stroke="'+c+'" stroke-width="2.5">'+s+'<text x="50" y="66" text-anchor="middle" stroke="none" fill="'+c+'" font-size="46" font-family="'+fam(b.font)+',serif">'+esc(b.name.charAt(0))+'</text></svg>'}
+function wm(c){const r='<div>NAMUNA · LENTA PRINT · NAMUNA · LENTA PRINT · NAMUNA · LENTA PRINT</div>';return '<div class="wm" style="color:'+c+'">'+r.repeat(9)+'</div>'}
+function badges(b){return (tierOf(b)?'<span class="tier" data-t="'+esc(b.tier)+'">'+esc(tierOf(b).uz[0].toUpperCase())+'</span>':'')+(b.status!=="available"?'<span class="badge" data-st="'+esc(b.status)+'">'+esc(t().st[b.status]||"")+'</span>':'')}
+function pv(b,big){if(b.img&&/^(previews\/)?[a-z0-9_-]+\.jpg$/.test(b.img))return '<div class="pv"><img src="'+esc(b.img)+'" alt="'+esc(b.name)+'" loading="lazy" decoding="async">'+badges(b)+'</div>';const bg=col(b.bg),fg=col(b.fg),ac=col(b.accent);
+return '<div class="pv" style="background:'+bg+'">'+mark(b,ac)+'<div class="nm" style="font-family:\''+fam(b.font)+'\',serif;color:'+fg+'">'+esc(b.name)+'</div>'+(big?'<div style="font-family:\''+fam(b.font)+'\',serif;font-style:italic;color:'+ac+';font-size:18px">'+esc(b.uz[1])+'</div>':'')+(b.tier==="top"?'<div class="frame" style="border-color:'+ac+'"></div>':'')+wm(fg)+(tierOf(b)?'<span class="tier" data-t="'+esc(b.tier)+'">'+esc(tierOf(b).uz[0].toUpperCase())+'</span>':'')+(b.status!=="available"?'<span class="badge" data-st="'+esc(b.status)+'">'+esc(t().st[b.status]||"")+'</span>':'')+'</div>'}
+function tierOf(b){return data.tiers.find(x=>x.id===b.tier)}
+function price(b){const L=t(),x=tierOf(b);return x?money(x.price)+" "+L.cur:""}
+
+function chrome(){const L=t();document.documentElement.lang=lang;
+$("t-title").textContent=L.title;$("t-sub").textContent=L.sub;$("q").placeholder=L.search;$("t-search-l").textContent=L.search;$("t-foot").textContent=L.foot;$("t-back").textContent=L.back;document.title=L.title;
+$("l-uz").setAttribute("aria-pressed",lang==="uz");$("l-ru").setAttribute("aria-pressed",lang==="ru");
+$("tiers").innerHTML=[["all",L.tierAll]].concat(data.tiers.map(x=>[x.id,x[lang][0]])).map(([k,v])=>'<button data-t="'+esc(k)+'" aria-pressed="'+(k===tier)+'">'+esc(v)+'</button>').join("");
+$("mk").innerHTML=Object.keys(L.mk).map(k=>'<button data-m="'+k+'" aria-pressed="'+(k===mkt)+'">'+esc(L.mk[k])+'</button>').join("");
+$("chips").innerHTML=Object.keys(L.cats).map(k=>'<button data-c="'+k+'" aria-pressed="'+(k===cat)+'">'+esc(L.cats[k])+'</button>').join("")}
+
+function grid(){const L=t(),s=q.trim().toLowerCase();
+const list=data.brands.filter(b=>(cat==="all"||b.cat===cat)&&(tier==="all"||b.tier===tier)&&(mkt==="all"||b.market===mkt)&&(!s||(b.name+" "+b.uz[0]+" "+b.ru[0]).toLowerCase().includes(s)));
+list.sort((a,b)=>(a.status==="sold")-(b.status==="sold")||a.no-b.no);
+$("grid").innerHTML=list.length?list.map(b=>'<button class="card" data-id="'+esc(b.id)+'" data-st="'+esc(b.status)+'">'+pv(b,false)+'<div class="meta"><b>'+esc(b.name)+'</b><span>'+esc(b[lang][0])+'</span><i>'+(b.status==="available"?esc(price(b)):esc(L.st[b.status]||""))+'</i></div></button>').join(""):'<p class="empty">'+esc(L.empty)+'</p>'}
+
+
+function detail(){const b=cur,L=t();if(!b)return;const x=tierOf(b),others=data.tiers.filter(o=>o.id!==b.tier);
+const pal=Array.isArray(b.palette)?b.palette.map(col):[];const mock=b.mock&&/^(previews\/)?[a-z0-9_-]+_m\.jpg$/.test(b.mock)?b.mock:"";
+$("detail").innerHTML=pv(b,true)+
+'<div class="sec"><h2 id="d-name">'+esc(b.name)+'</h2><p class="slog">'+esc(b[lang][1])+'</p><div>'+esc(b[lang][0])+' · '+esc((L.mk[b.market]||""))+'</div></div>'+
+'<div class="sec"><h3>'+esc(L.idea)+'</h3><div>'+esc(b[lang][2])+'</div></div>'+
+(pal.length?'<div class="sec"><h3>'+esc(L.colors)+'</h3><div class="dots">'+pal.map(c=>'<span style="background:'+c+'"></span>').join("")+'</div></div>':'')+
+(mock?'<div class="sec"><h3>'+esc(L.onprod)+'</h3><img class="mock" src="'+esc(mock)+'" alt="" loading="lazy"></div>':'')+
+'<div class="sec"><h3>'+esc(L.level)+': '+esc(x?x[lang][0]:'')+'</h3><div class="price">'+esc(price(b))+'</div><h3>'+esc(L.incl)+'</h3><ul class="incl">'+(x&&Array.isArray(x['incl_'+lang])?x['incl_'+lang].map(i=>'<li>'+esc(i)+'</li>').join(''):'')+'</ul>'+(others.length?'<div class="up">'+esc(L.upTxt)+' '+others.map(o=>'<button data-up="'+esc(o.id)+'">'+esc(o[lang][0])+'</button>').join(' · ')+'</div>':'')+'</div>'+(data.addon?'<div class="sec"><h3>'+esc(L.extra)+'</h3><div class="pk"><label><input type="checkbox" id="addon"'+(addon?' checked':'')+'><div><b><span style="color:var(--ink)">'+esc(data.addon[lang][0])+'</span></b><span>'+esc(data.addon[lang][1])+'</span></div></label></div><p class="note">'+esc(L.note)+'</p></div>':'<div class="sec"><p class="note">'+esc(L.note)+'</p></div>');
+cta()}
+
+function cta(){const L=t(),b=cur,btn=$("buy");if(!b)return;
+if(b.status!=="available"){btn.disabled=true;btn.textContent=L.unavail;return}
+btn.disabled=false;btn.textContent=L.buy+" — "+price(b)}
+
+function openBrand(id){cur=data.brands.find(b=>b.id===id)||null;if(!cur)return;addon=false;detail();$("sheet").setAttribute("data-open","");$("sheet").scrollTop=0;document.body.style.overflow="hidden";
+if(tg&&tg.BackButton&&inTg){try{tg.BackButton.show()}catch(e){}}
+try{history.replaceState(null,"","#"+cur.id)}catch(e){}}
+function closeBrand(){cur=null;$("sheet").removeAttribute("data-open");document.body.style.overflow="";if(tg&&tg.BackButton&&inTg){try{tg.BackButton.hide()}catch(e){}}try{history.replaceState(null,"",location.pathname+location.search)}catch(e){}}
+
+let mt;function say(s){const m=$("msg");m.textContent=s;m.setAttribute("data-open","");clearTimeout(mt);mt=setTimeout(()=>m.removeAttribute("data-open"),5000)}
+
+function buy(){if(!cur||cur.status!=="available")return;const L=t(),x=tierOf(cur);
+const msg=lang==="ru"
+?"Здравствуйте! Хочу забронировать бренд «"+cur.name+"» (№"+cur.no+").\nУровень: "+(x?x.ru[0]:"")+" — "+price(cur)+(addon?"\n+ Первая партия от Lenta Print (нужен расчёт)":"")
+:"Assalomu alaykum! «"+cur.name+"» brendini bron qilmoqchiman (№"+cur.no+").\nDaraja: "+(x?x.uz[0]:"")+" — "+price(cur)+(addon?"\n+ Lenta Print'dan birinchi partiya (hisoblab bering)":"");
+const user=/^[A-Za-z0-9_]{5,32}$/.test(data.contact||"")?data.contact:"";
+if(!user){say(L.outside);return}
+const url="https://t.me/"+user+"?text="+encodeURIComponent(msg);
+if(inTg&&typeof tg.openTelegramLink==="function"){try{tg.openTelegramLink(url);return}catch(e){}}
+try{window.open(url,"_blank")}catch(e){}
+say(L.outside2+" @"+user)}
+
+function rerender(){chrome();grid();if(cur)detail()}
+
+$("l-uz").addEventListener("click",()=>{lang="uz";try{localStorage.setItem("lb-lang",lang)}catch(e){}rerender()});
+$("l-ru").addEventListener("click",()=>{lang="ru";try{localStorage.setItem("lb-lang",lang)}catch(e){}rerender()});
+$("q").addEventListener("input",e=>{q=e.target.value;grid()});
+$("chips").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;cat=b.dataset.c;chrome();grid()});
+$("grid").addEventListener("click",e=>{const c=e.target.closest(".card");if(c)openBrand(c.dataset.id)});
+$("detail").addEventListener("change",e=>{if(e.target.id==="addon")addon=e.target.checked});
+$("detail").addEventListener("click",e=>{const u=e.target.closest("[data-up]");if(!u)return;tier=u.dataset.up;closeBrand();chrome();grid();window.scrollTo(0,0)});
+$("mk").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;mkt=b.dataset.m;chrome();grid()});
+$("tiers").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;tier=b.dataset.t;chrome();grid()});
+$("back").addEventListener("click",closeBrand);
+$("buy").addEventListener("click",buy);
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&cur)closeBrand()});
+if(tg&&tg.BackButton){try{tg.BackButton.onClick(closeBrand)}catch(e){}}
+
+chrome();
+fetch("brands.json",{cache:"no-store"}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(d=>{
+data={contact:typeof d.contact==="string"?d.contact:"",tiers:Array.isArray(d.tiers)?d.tiers:[],addon:d.addon&&d.addon.uz?d.addon:null,brands:Array.isArray(d.brands)?d.brands.filter(b=>b&&b.id&&b.name&&b.uz&&b.ru):[]};
+chrome();grid();const h=location.hash.slice(1);if(h)openBrand(h)}).catch(()=>{$("grid").innerHTML='<p class="empty">'+esc(t().loadErr)+'</p>'});
+}
+</script>
+</body>
+</html>
