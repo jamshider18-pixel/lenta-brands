@@ -134,7 +134,7 @@ st:{available:"Sotuvda",reserved:"Bron qilingan",sold:"Sotilgan"},
 idea:"Brend g'oyasi",colors:"Ranglar",onprod:"Mahsulotda",incl:"Nima kiradi",extra:"Qo'shimcha",level:"Daraja",tierAll:"Hammasi",upTxt:"Boshqa darajadagi brendlar:",
 note:"Bron 48 soat amal qiladi. Oldindan to'lov — 50 000 so'm, umumiy narxdan ayiriladi. Sotilgan brend boshqa hech kimga sotilmaydi.",
 buy:"Bron qilish",unavail:"Bu brend mavjud emas",empty:"Hech narsa topilmadi",loadErr:"Katalogni yuklab bo'lmadi. Keyinroq urinib ko'ring.",
-outside:"Bron hozircha mavjud emas.",outside2:"Bron uchun Telegram'da yozing:"},
+outside:"Bron hozircha mavjud emas.",outside2:"Bron uchun botni oching:"},
 ru:{title:"Готовые бренды",sub:"Готовый бренд для вашего бизнеса: название, логотип и брендбук — за один день. Каждый бренд в одном экземпляре.",search:"Поиск",foot:"Превью логотипов — образец. Исходные файлы выдаются после оплаты.",back:"Назад",cur:"сум",from:"от",
 cats:{all:"Все",women:"Женщины",kids:"Дети",men:"Мужчины",festive:"Праздник",unisex:"Для всех",beauty:"Красота",food:"Еда и кафе",handmade:"Хендмейд"},
 mk:{all:"Все рынки",UZ:"Узбекистан",RU:"Россия",EU:"Европа",US:"США"},
@@ -142,7 +142,7 @@ st:{available:"В продаже",reserved:"Забронирован",sold:"Пр
 idea:"Идея бренда",colors:"Цвета",onprod:"На продукции",incl:"Что входит",extra:"Дополнительно",level:"Уровень",tierAll:"Все",upTxt:"Бренды другого уровня:",
 note:"Бронь действует 48 часов. Предоплата — 50 000 сум, засчитывается в стоимость. Проданный бренд больше никому не продаётся.",
 buy:"Забронировать",unavail:"Этот бренд недоступен",empty:"Ничего не найдено",loadErr:"Не удалось загрузить каталог. Попробуйте позже.",
-outside:"Бронь пока недоступна.",outside2:"Для брони напишите в Telegram:"}};
+outside:"Бронь пока недоступна.",outside2:"Для брони откройте бота:"}};
 
 const tg=window.Telegram&&window.Telegram.WebApp;
 const inTg=!!(tg&&tg.initData);
@@ -204,15 +204,11 @@ function closeBrand(){cur=null;$("sheet").removeAttribute("data-open");document.
 let mt;function say(s){const m=$("msg");m.textContent=s;m.setAttribute("data-open","");clearTimeout(mt);mt=setTimeout(()=>m.removeAttribute("data-open"),5000)}
 
 function buy(){if(!cur||cur.status!=="available")return;const L=t(),x=tierOf(cur);
-const msg=lang==="ru"
-?"Здравствуйте! Хочу забронировать бренд «"+cur.name+"» (№"+cur.no+").\nУровень: "+(x?x.ru[0]:"")+" — "+price(cur)+(addon?"\n+ Первая партия от Lenta Print (нужен расчёт)":"")
-:"Assalomu alaykum! «"+cur.name+"» brendini bron qilmoqchiman (№"+cur.no+").\nDaraja: "+(x?x.uz[0]:"")+" — "+price(cur)+(addon?"\n+ Lenta Print'dan birinchi partiya (hisoblab bering)":"");
-const user=/^[A-Za-z0-9_]{5,32}$/.test(data.contact||"")?data.contact:"";
-if(!user){say(L.outside);return}
-const url="https://t.me/"+user+"?text="+encodeURIComponent(msg);
-if(inTg&&typeof tg.openTelegramLink==="function"){try{tg.openTelegramLink(url);return}catch(e){}}
+const BOT="tayyor_brendlar_bot";
+const url="https://t.me/"+BOT+"?start="+encodeURIComponent("b_"+cur.id+(addon?"_p":""));
+if(inTg&&typeof tg.openTelegramLink==="function"){try{tg.openTelegramLink(url);if(tg.close)setTimeout(()=>{try{tg.close()}catch(e){}},300);return}catch(e){}}
 try{window.open(url,"_blank")}catch(e){}
-say(L.outside2+" @"+user)}
+say(L.outside2+" @"+BOT)}
 
 function rerender(){chrome();grid();if(cur)detail()}
 
