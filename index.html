@@ -39,6 +39,9 @@ button{font:inherit;color:inherit;cursor:pointer}
 .word{display:flex;align-items:center;gap:9px;font:600 15px/1 Unb,Manrope,sans-serif;letter-spacing:-.01em}
 .word i{width:26px;height:16px;border-radius:3px;background:var(--brand);position:relative;flex:none}
 .word i::after{content:"";position:absolute;inset:3px 4px;border:1.2px dashed rgba(255,255,255,.75);border-radius:1px}
+.tr{display:flex;align-items:center;gap:8px}
+.themeb{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:none;display:grid;place-items:center;color:var(--ink);padding:0}
+.themeb svg{width:17px;height:17px}.themeb .sunic{display:none}:root[data-theme=dark] .themeb .moon{display:none}:root[data-theme=dark] .themeb .sunic{display:block}
 .lang{flex:none;display:flex;border:1px solid var(--line);border-radius:999px;padding:2px}
 .lang button{border:0;background:none;min-height:30px;padding:0 11px;border-radius:999px;font-size:12px;font-weight:700;color:var(--mist)}
 .lang button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
@@ -185,7 +188,7 @@ main{padding:26px 18px 48px}
 .kf-chips{display:flex;flex-wrap:wrap;gap:8px}
 .kf-chips button{border:2px solid var(--line);background:var(--bg);border-radius:12px;min-height:42px;padding:0 14px;font-weight:700;font-size:14px;transition:.15s}
 .kf-chips button[aria-pressed=true]{border-color:var(--brand);background:var(--brand-soft);color:var(--brand)}
-:root[data-theme=dark] .kf-chips button[aria-pressed=true]{color:#D4B8FF}
+:root[data-theme=dark] .kf-chips button[aria-pressed=true]{color:var(--brand)}
 .moods{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .moods button{border:2px solid var(--line);background:var(--bg);border-radius:14px;padding:8px 6px;display:flex;flex-direction:column;align-items:center;gap:6px;font-weight:800;font-size:13px;transition:.15s}
 .moods button i{width:100%;height:44px;border-radius:9px;display:grid;place-items:center;font-style:normal;font-size:20px}
@@ -203,7 +206,7 @@ main{padding:26px 18px 48px}
 <body>
 <header class="hd" id="bar">
   <div class="top"><div class="word" aria-hidden="true"><i></i><span id="t-word">Tayyor brendlar</span></div>
-    <div class="lang" role="group" aria-label="Til / Язык"><button id="l-uz" aria-pressed="true">UZ</button><button id="l-ru" aria-pressed="false">RU</button></div></div>
+    <div class="tr"><button class="themeb" id="themeb" aria-pressed="false" aria-label="Qorong'i rejim"><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg><svg class="sunic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button><div class="lang" role="group" aria-label="Til / Язык"><button id="l-uz" aria-pressed="true">UZ</button><button id="l-ru" aria-pressed="false">RU</button></div></div></div>
   <div class="row">
     <div class="search"><label for="q" style="position:absolute;left:-9999px" id="t-search-l">Qidirish</label><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" placeholder="Brend yoki soha" autocomplete="off"></div>
     <button class="fbtn" id="fopen" aria-label="Filtr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg><b id="fcount"></b></button>
@@ -279,8 +282,13 @@ outside:"Бронь пока недоступна.",outside2:"Для брони 
 
 const tg=window.Telegram&&window.Telegram.WebApp;
 const inTg=!!(tg&&tg.initData);
-if(tg){try{tg.ready();tg.expand();if(tg.colorScheme==="dark")document.documentElement.dataset.theme="dark";if(tg.setHeaderColor)tg.setHeaderColor(tg.colorScheme==="dark"?"#16171B":"#FFFFFF")}catch(e){}}
-else if(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)document.documentElement.dataset.theme="dark";
+if(tg){try{tg.ready();tg.expand()}catch(e){}}
+let savedTheme=null;try{savedTheme=localStorage.getItem("tb_theme")}catch(e){}
+function setTheme(m,save){const d=m==="dark",r=document.documentElement;if(d)r.dataset.theme="dark";else delete r.dataset.theme;
+const c=d?"#111114":"#FBFBF9";if(tg){try{tg.setHeaderColor&&tg.setHeaderColor(c);tg.setBackgroundColor&&tg.setBackgroundColor(c)}catch(e){}}
+const b=document.getElementById("themeb");if(b){b.setAttribute("aria-pressed",d);b.setAttribute("aria-label",d?"Yorug' rejim":"Qorong'i rejim")}
+if(save){try{localStorage.setItem("tb_theme",d?"dark":"light")}catch(e){}}}
+setTheme(savedTheme||((tg&&tg.colorScheme==="dark")||(!tg&&window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)?"dark":"light"));
 
 let lang="uz",cat="all",tier="all",mkt="all",q="",data={contact:"",tiers:[],addon:null,brands:[]},cur=null,addon=false;
 try{const s=localStorage.getItem("lb-lang");if(s==="ru"||s==="uz")lang=s}catch(e){}
@@ -365,6 +373,8 @@ $("chips").addEventListener("click",e=>{const b=e.target.closest("button");if(!b
 $("grid").addEventListener("click",e=>{if(e.target.closest("[data-kopen]")){kopen();return}const f=e.target.closest(".fav");if(f){const id=f.dataset.fav,on=!favs.includes(id);favs=on?favs.concat(id):favs.filter(x=>x!==id);try{localStorage.setItem('lb-fav',JSON.stringify(favs))}catch(err){}f.setAttribute("aria-pressed",on);f.classList.remove("pop");void f.offsetWidth;if(on)f.classList.add("pop");hap();return}const c=e.target.closest(".card");if(c)openBrand(c.dataset.id)});
 $("grid").addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target.classList.contains("card")){e.preventDefault();openBrand(e.target.dataset.id)}});
 window.addEventListener("scroll",()=>{const h=$("bar"),on=h.classList.contains("sh");if(!on&&scrollY>60)h.classList.add("sh");else if(on&&scrollY<8)h.classList.remove("sh")},{passive:true});
+$("themeb").addEventListener("click",()=>{hap();setTheme(document.documentElement.dataset.theme==="dark"?"light":"dark",true)});
+setTheme(document.documentElement.dataset.theme==="dark"?"dark":"light");
 function fopen(){hap();$("fsheet").setAttribute("data-open","")}function fclose(){$("fsheet").removeAttribute("data-open")}
 $("fopen").addEventListener("click",fopen);$("fclose").addEventListener("click",fclose);$("fgo").addEventListener("click",()=>{fclose();window.scrollTo({top:0,behavior:"smooth"})});
 $("freset").addEventListener("click",()=>{tier="all";mkt="all";chrome();grid()});
