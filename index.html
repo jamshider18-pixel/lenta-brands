@@ -306,7 +306,7 @@ function mark(b,c){const s=SH[b.mark]||SH.circle;
 return '<svg viewBox="0 0 100 100" aria-hidden="true" fill="none" stroke="'+c+'" stroke-width="2.5">'+s+'<text x="50" y="66" text-anchor="middle" stroke="none" fill="'+c+'" font-size="46" font-family="'+fam(b.font)+',serif">'+esc(b.name.charAt(0))+'</text></svg>'}
 function wm(c){const r='<div>NAMUNA · LENTA PRINT · NAMUNA · LENTA PRINT · NAMUNA · LENTA PRINT</div>';return '<div class="wm" style="color:'+c+'">'+r.repeat(9)+'</div>'}
 function flag(b){return b.status!=="available"?'<span class="flag" data-st="'+esc(b.status)+'">'+esc(t().st[b.status]||"")+'</span>':''}
-function okImg(u){return /^(previews\/)?[a-z0-9_-]+\.(jpg|png|webp)$/.test(u)||/^https:\/\/[a-z0-9]+\.supabase\.co\/storage\/v1\/object\/public\/previews\/[A-Za-z0-9_.\/-]+\.(jpg|jpeg|png|webp)$/.test(u)}
+function okImg(u){return /^(previews\/)?[a-z0-9_-]+\.(jpg|png|webp)$/.test(u)||/^https:\/\/[a-z0-9]+\.supabase\.co\/storage\/v1\/object\/public\/previews\/[A-Za-z0-9_.\/-]+\.(jpg|jpeg|png|webp)(\?v=[A-Za-z0-9]+)?$/.test(u)}
 function pv(b,big){const x=tierOf(b);const img=b.img&&okImg(b.img)?'<img src="'+esc(b.img)+'" alt="'+esc(b.name)+'" '+(big?'':'loading="lazy" ')+'decoding="async">':'<div style="position:absolute;inset:0;display:grid;place-items:center;font:800 22px Manrope,sans-serif">'+esc(b.name)+'</div>';return '<div class="pv">'+img+(x?'<span class="lbl" data-t="'+esc(b.tier)+'">'+esc(x[lang][0])+'</span>':'')+flag(b)+'</div>'}
 function tierOf(b){return data.tiers.find(x=>x.id===b.tier)}
 function price(b){const L=t(),x=tierOf(b);return x?money(x.price)+" "+L.cur:""}
