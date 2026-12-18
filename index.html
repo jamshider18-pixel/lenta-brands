@@ -87,7 +87,9 @@ main{padding:26px 18px 48px}
 .card{width:100%;border:0;padding:0;text-align:left;background:none;display:flex;flex-direction:column;gap:10px;cursor:pointer}
 .pv{position:relative;aspect-ratio:4/5;border-radius:18px;overflow:hidden;background:var(--soft);transition:transform .25s cubic-bezier(.2,.8,.2,1)}
 .card:active .pv{transform:scale(.97)}
-.pv img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pv img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-webkit-user-drag:none;pointer-events:none}
+.pv{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+.pv .wm{position:absolute;right:9px;bottom:8px;font:600 9px/1 Manrope,sans-serif;letter-spacing:.04em;color:rgba(255,255,255,.7);text-shadow:0 0 3px rgba(0,0,0,.45);pointer-events:none}
 .card[data-st=sold] .pv img,.card[data-st=reserved] .pv img{filter:grayscale(1);opacity:.55}
 .flag{position:absolute;left:10px;bottom:10px;font-size:11px;font-weight:700;padding:5px 9px;border-radius:999px;background:var(--ink);color:var(--bg)}
 .flag[data-st=reserved]{background:#C77A12;color:#fff}
@@ -281,6 +283,9 @@ buy:"Забронировать",unavail:"Этот бренд недоступе
 outside:"Бронь пока недоступна.",outside2:"Для брони откройте бота:"}};
 
 const tg=window.Telegram&&window.Telegram.WebApp;
+let WM='';try{const u=tg&&tg.initDataUnsafe&&tg.initDataUnsafe.user;if(u&&u.id)WM='<span class="wm" aria-hidden="true">ID '+String(u.id).replace(/\D/g,'')+'</span>'}catch(e){}
+document.addEventListener('contextmenu',e=>{if(e.target.closest&&e.target.closest('.pv'))e.preventDefault()});
+document.addEventListener('dragstart',e=>{if(e.target.tagName==='IMG')e.preventDefault()});
 const inTg=!!(tg&&tg.initData);
 if(tg){try{tg.ready();tg.expand()}catch(e){}}
 let savedTheme=null;try{savedTheme=localStorage.getItem("tb_theme")}catch(e){}
@@ -307,7 +312,7 @@ return '<svg viewBox="0 0 100 100" aria-hidden="true" fill="none" stroke="'+c+'"
 function wm(c){const r='<div>NAMUNA · LENTA PRINT · NAMUNA · LENTA PRINT · NAMUNA · LENTA PRINT</div>';return '<div class="wm" style="color:'+c+'">'+r.repeat(9)+'</div>'}
 function flag(b){return b.status!=="available"?'<span class="flag" data-st="'+esc(b.status)+'">'+esc(t().st[b.status]||"")+'</span>':''}
 function okImg(u){return /^(previews\/)?[a-z0-9_-]+\.(jpg|png|webp)$/.test(u)||/^https:\/\/[a-z0-9]+\.supabase\.co\/storage\/v1\/object\/public\/previews\/[A-Za-z0-9_.\/-]+\.(jpg|jpeg|png|webp)(\?v=[A-Za-z0-9]+)?$/.test(u)}
-function pv(b,big){const x=tierOf(b);const img=b.img&&okImg(b.img)?'<img src="'+esc(b.img)+'" alt="'+esc(b.name)+'" '+(big?'':'loading="lazy" ')+'decoding="async">':'<div style="position:absolute;inset:0;display:grid;place-items:center;font:800 22px Manrope,sans-serif">'+esc(b.name)+'</div>';return '<div class="pv">'+img+(x?'<span class="lbl" data-t="'+esc(b.tier)+'">'+esc(x[lang][0])+'</span>':'')+flag(b)+'</div>'}
+function pv(b,big){const x=tierOf(b);const img=b.img&&okImg(b.img)?'<img src="'+esc(b.img)+'" alt="'+esc(b.name)+'" '+(big?'':'loading="lazy" ')+'decoding="async">':'<div style="position:absolute;inset:0;display:grid;place-items:center;font:800 22px Manrope,sans-serif">'+esc(b.name)+'</div>';return '<div class="pv">'+img+(x?'<span class="lbl" data-t="'+esc(b.tier)+'">'+esc(x[lang][0])+'</span>':'')+flag(b)+WM+'</div>'}
 function tierOf(b){return data.tiers.find(x=>x.id===b.tier)}
 function price(b){const L=t(),x=tierOf(b);return x?money(x.price)+" "+L.cur:""}
 
