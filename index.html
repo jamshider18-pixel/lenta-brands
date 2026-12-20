@@ -83,7 +83,7 @@ main{padding:26px 18px 48px}
 .sec-h h2{margin:0;font:600 18px/1.2 Unb,Manrope,sans-serif;letter-spacing:-.01em}
 .count{margin:0;color:var(--mist);font-size:13px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:30px 14px}
-.tagw{position:relative}
+.tagw{position:relative}.tagw .fav{display:none}.addc{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;margin-top:8px;min-height:38px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:700 13px Manrope,sans-serif}.addc svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.2}.addc[aria-pressed=true]{background:var(--brand-soft);border-color:var(--brand);color:var(--brand)}.dcart{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin:10px 0 2px;min-height:48px;border-radius:14px;border:1.5px solid var(--brand);background:var(--bg);color:var(--brand);font:700 15px Manrope,sans-serif}.dcart svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2}.dcart[aria-pressed=true]{background:var(--brand-soft)}.kv .kfav{width:auto;height:30px;padding:0 10px;border-radius:15px;font:700 12px Manrope,sans-serif;color:#17171B;gap:4px;display:flex;align-items:center}.kv .kfav[aria-pressed=true]{background:var(--brand);color:#fff}
 .card{width:100%;border:0;padding:0;text-align:left;background:none;display:flex;flex-direction:column;gap:10px;cursor:pointer}
 .pv{position:relative;aspect-ratio:4/5;border-radius:18px;overflow:hidden;background:var(--soft);transition:transform .25s cubic-bezier(.2,.8,.2,1)}
 .card:active .pv{transform:scale(.97)}
@@ -356,15 +356,18 @@ outside:"Бронь пока недоступна.",outside2:"Для брони 
 
 Object.assign(T.uz,{rnb:"Shu dizayn — mening nomim bilan",rnb2:"Uslub va ranglar shu, faqat nom sizniki",rnbm:"Dizayner shu uslubni nomingizga moslaydi",rnh:"Shu uslubda o'z nomingiz",rnbase:"Uslub",rntag:"Logotip ostidagi yozuv (bo'sh qolsa, asl yozuv qoladi)",
 kmanual:"So'rov qabul qilindi ✅ Dizayner shu uslubni «{n}» nomiga qo'lda moslab, 24 soat ichida variantlarni botga yuboradi.",ksold:"Bu brend sotildi — uning uslubi endi yopiq. Boshqa dizaynni tanlang.",
-cart:"Savat",cartSub:"Yoqqanlarini saqlang, solishtiring, keraksizini olib tashlang.",cartEmpty:"Savat bo'sh.<br>Brend yoki variantdagi ♥ ni bosing — shu yerga tushadi.",
+cart:"Savat",cartSub:"Yoqqanlarini saqlang, solishtiring, keraksizini olib tashlang.",cartEmpty:"Savat bo'sh.<br>Yoqqan dizayn ostidagi «Savatga» tugmasini bosing — shu yerga tushadi.",
 cartShare:"Maslahatlashish uchun ulashish",cartSave:"Savatimga qo'shish",cartFriend:"Do'stingiz tanlovi",cartFriendSub:"Sizga yoqqanini saqlab qo'ying.",
-cgoB:"Ko'rish",cgoK:"Tanlash",cAdd:"Savatga qo'shildi ♥",cDel:"Olib tashlandi",cCopied:"Havola nusxalandi",cShareTxt:"Qaysi biri yoqdi? Fikringni yoz 🙏",kvar:"variant"});
+cgoB:"Ko'rish",cgoK:"Tanlash",cAdd:"Savatga qo'shildi ✓",cDel:"Olib tashlandi",cCopied:"Havola nusxalandi",cShareTxt:"Qaysi biri yoqdi? Fikringni yoz 🙏",kvar:"variant"});
 Object.assign(T.ru,{rnb:"Этот дизайн — с моим названием",rnb2:"Стиль и цвета те же, название — ваше",rnbm:"Дизайнер адаптирует этот стиль под ваше название",rnh:"Ваше название в этом стиле",rnbase:"Стиль",rntag:"Надпись под логотипом (если пусто — останется исходная)",
 kmanual:"Заявка принята ✅ Дизайнер вручную адаптирует этот стиль под «{n}» и в течение 24 часов пришлёт варианты в бот.",ksold:"Этот бренд продан — его стиль теперь закрыт. Выберите другой дизайн.",
-cart:"Корзина",cartSub:"Сохраняйте понравившиеся, сравнивайте, лишнее убирайте.",cartEmpty:"Корзина пуста.<br>Нажмите ♥ на бренде или варианте — он появится здесь.",
+cart:"Корзина",cartSub:"Сохраняйте понравившиеся, сравнивайте, лишнее убирайте.",cartEmpty:"Корзина пуста.<br>Нажмите «В корзину» под понравившимся дизайном — он появится здесь.",
 cartShare:"Поделиться, чтобы посоветоваться",cartSave:"Добавить в мою корзину",cartFriend:"Выбор друга",cartFriendSub:"Сохраните то, что понравилось вам.",
-cgoB:"Смотреть",cgoK:"Выбрать",cAdd:"Добавлено в корзину ♥",cDel:"Убрано",cCopied:"Ссылка скопирована",cShareTxt:"Какой больше нравится? Напиши своё мнение 🙏",kvar:"вариант"});
-Object.assign(T.uz,{rnres:"Yoqqan dizayn — sizning nomingiz bilan",rnmore:"Boshqa variant ↻",rncart:"Savatga ♥",rnin:"Savatda ✓"});Object.assign(T.ru,{rnres:"Понравившийся дизайн — с вашим названием",rnmore:"Другой вариант ↻",rncart:"В корзину ♥",rnin:"В корзине ✓"});
+cgoB:"Смотреть",cgoK:"Выбрать",cAdd:"Добавлено в корзину ✓",cDel:"Убрано",cCopied:"Ссылка скопирована",cShareTxt:"Какой больше нравится? Напиши своё мнение 🙏",kvar:"вариант"});
+Object.assign(T.uz,{rnres:"Yoqqan dizayn — sizning nomingiz bilan",rnmore:"Boshqa variant ↻",rncart:"+ Savatga",rnin:"Savatda ✓"});Object.assign(T.ru,{rnres:"Понравившийся дизайн — с вашим названием",rnmore:"Другой вариант ↻",rncart:"+ В корзину",rnin:"В корзине ✓"});
+Object.assign(T.uz,{cAddS:"Savatga",cIn:"Savatda",cAddL:"Savatga qo'shish",cTip:"Yoqqan dizaynlarni «Savatga» tugmasi bilan saqlang — keyin yuqoridagi 🛍 da solishtirasiz."});Object.assign(T.ru,{cAddS:"В корзину",cIn:"В корзине",cAddL:"Добавить в корзину",cTip:"Сохраняйте понравившиеся дизайны кнопкой «В корзину» — потом сравните их в 🛍 вверху."});
+const BAG='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>';
+function addLbl(on,big){const L=T[document.documentElement.lang==='ru'?'ru':'uz'];return on?'✓ '+L.cIn:BAG+(big?L.cAddL:L.cAddS)}
 const RN_MANUAL=["quyoncha", "arslon", "lumora", "zarrin", "kapalak", "polat", "ipakli", "bulbul", "olmacha", "yulduzcha", "tomchi", "igna", "ilmoq", "momiq", "tasma", "libos", "noza", "inju", "kashta", "ayla", "mila", "tolqin", "mazza", "nonvoy", "sabo", "tikuv", "aurelle", "velis"],RN_PRICE=85000,MANUAL_PRICE=120000;
 const tg=window.Telegram&&window.Telegram.WebApp;
 let WM='';try{const u=tg&&tg.initDataUnsafe&&tg.initDataUnsafe.user;if(u&&u.id)WM='<span class="wm" aria-hidden="true">ID '+String(u.id).replace(/\D/g,'')+'</span>'}catch(e){}
@@ -417,13 +420,13 @@ const list=data.brands.filter(b=>(cat==="all"||b.cat===cat)&&(tier==="all"||b.ti
 list.sort((a,b)=>(a.status==="sold")-(b.status==="sold")||a.no-b.no);
 $("count").textContent=data.brands.length?L.cnt(list.length):"";
 const g=$("grid");
-g.innerHTML=list.length?list.map((b,i)=>{const av=b.status==="available";return '<div class="tagw" style="--d:'+(Math.min(i,10)*0.05).toFixed(2)+'s"><button class="fav" data-fav="'+esc(b.id)+'" aria-pressed="'+favs.includes(b.id)+'" aria-label="♥">'+HEART+'</button><div class="card" role="button" tabindex="0" data-id="'+esc(b.id)+'" data-st="'+esc(b.status)+'">'+pv(b,false)+'<div class="meta"><b>'+esc(b.name)+'</b><span>'+esc(b[lang][0])+'</span>'+(av?'<div class="pr">'+esc(price(b))+'</div>':'<div class="pr off">'+esc(L.st[b.status]||"")+'</div>')+'</div></div></div>'}).join(""):'<p class="empty">'+esc(L.empty)+'<br><br><button class="addb" style="display:inline-flex;padding:0 16px" data-kopen>'+esc(L.kb3)+'</button></p>';
+g.innerHTML=list.length?list.map((b,i)=>{const av=b.status==="available";return '<div class="tagw" style="--d:'+(Math.min(i,10)*0.05).toFixed(2)+'s"><button class="fav" data-fav="'+esc(b.id)+'" aria-pressed="'+favs.includes(b.id)+'" aria-label="♥">'+HEART+'</button><div class="card" role="button" tabindex="0" data-id="'+esc(b.id)+'" data-st="'+esc(b.status)+'">'+pv(b,false)+'<div class="meta"><b>'+esc(b.name)+'</b><span>'+esc(b[lang][0])+'</span>'+(av?'<div class="pr">'+esc(price(b))+'</div>':'<div class="pr off">'+esc(L.st[b.status]||"")+'</div>')+'</div></div><button class="addc" type="button" data-fav="'+esc(b.id)+'" aria-pressed="'+favs.includes(b.id)+'">'+addLbl(favs.includes(b.id))+'</button></div>'}).join(""):'<p class="empty">'+esc(L.empty)+'<br><br><button class="addb" style="display:inline-flex;padding:0 16px" data-kopen>'+esc(L.kb3)+'</button></p>';
 if(!introDone&&list.length){introDone=true;setTimeout(()=>g.classList.remove("intro"),1700)}else g.classList.remove("intro")}
 
 function detail(){const b=cur,L=t();if(!b)return;const x=tierOf(b),others=data.tiers.filter(o=>o.id!==b.tier);
 const pal=Array.isArray(b.palette)?b.palette.map(col):[];const mock=b.mock&&okImg(b.mock)?b.mock:"";
 $("detail").innerHTML=pv(b,true)+
-'<div class="d-price"><b>'+esc(price(b))+'</b>'+(b.status==="available"?'<span>'+esc(L.sun)+'</span>':'')+'</div>'+
+(b.status==="available"?'<button class="dcart" type="button" data-dc aria-pressed="'+favs.includes(b.id)+'">'+addLbl(favs.includes(b.id),1)+'</button>':'')+'<div class="d-price"><b>'+esc(price(b))+'</b>'+(b.status==="available"?'<span>'+esc(L.sun)+'</span>':'')+'</div>'+
 '<div class="d-head"><h2 id="d-name">'+esc(b.name)+' — '+esc(b[lang][0])+'</h2><p class="slog">'+esc(b[lang][1])+'</p><div class="pills"><span>'+esc(x?x[lang][0]:'')+'</span><span>'+esc(L.mk[b.market]||"")+'</span></div></div>'+
 (b.status==="available"?'<button class="rnb" type="button" data-rn><i>✎</i><div><b>'+esc(L.rnb)+' — '+esc(money(RN_MANUAL.includes(b.id)?MANUAL_PRICE:RN_PRICE))+' '+esc(L.cur)+'</b><span>'+esc(RN_MANUAL.includes(b.id)?L.rnbm:L.rnb2)+'</span></div></button>':'')+
 '<div class="perk"><div><b>'+esc(L.perk1[0])+'</b>'+esc(L.perk1[1])+'</div><div><b>'+esc(L.perk2[0])+'</b>'+esc(L.perk2[1])+'</div></div>'+
@@ -460,7 +463,7 @@ $("l-uz").addEventListener("click",()=>{lang="uz";try{localStorage.setItem("lb-l
 $("l-ru").addEventListener("click",()=>{lang="ru";try{localStorage.setItem("lb-lang",lang)}catch(e){}rerender()});
 let qT;$("q").addEventListener("input",e=>{q=e.target.value;grid();clearTimeout(qT);const v=q.trim();if(v.length>1)qT=setTimeout(()=>track("search",null,{q:v.slice(0,40),n:document.querySelectorAll("#grid .card").length}),1500)});
 $("chips").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;cat=b.dataset.c;chrome();grid();track("filter",null,{cat:cat})});
-$("grid").addEventListener("click",e=>{if(e.target.closest("[data-kopen]")){kopen();return}const f=e.target.closest(".fav");if(f){const id=f.dataset.fav,on=!favs.includes(id);favs=on?favs.concat(id):favs.filter(x=>x!==id);saveCart();if(on)say(t().cAdd);f.setAttribute("aria-pressed",on);f.classList.remove("pop");void f.offsetWidth;if(on)f.classList.add("pop");hap();return}const c=e.target.closest(".card");if(c)openBrand(c.dataset.id)});
+$("grid").addEventListener("click",e=>{if(e.target.closest("[data-kopen]")){kopen();return}const f=e.target.closest(".addc");if(f){const id=f.dataset.fav,on=!favs.includes(id);favs=on?favs.concat(id):favs.filter(x=>x!==id);saveCart();if(on)say(t().cAdd);f.setAttribute("aria-pressed",on);f.innerHTML=addLbl(on);hap();return}const c=e.target.closest(".card");if(c)openBrand(c.dataset.id)});
 $("grid").addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target.classList.contains("card")){e.preventDefault();openBrand(e.target.dataset.id)}});
 window.addEventListener("scroll",()=>{const h=$("bar"),on=h.classList.contains("sh");if(!on&&scrollY>60)h.classList.add("sh");else if(on&&scrollY<8)h.classList.remove("sh")},{passive:true});
 $("themeb").addEventListener("click",()=>{hap();setTheme(document.documentElement.dataset.theme==="dark"?"light":"dark",true)});
@@ -469,7 +472,7 @@ function fopen(){hap();$("fsheet").setAttribute("data-open","")}function fclose(
 $("fopen").addEventListener("click",fopen);$("fclose").addEventListener("click",fclose);$("fgo").addEventListener("click",()=>{fclose();window.scrollTo({top:0,behavior:"smooth"})});
 $("freset").addEventListener("click",()=>{tier="all";mkt="all";chrome();grid()});
 $("detail").addEventListener("change",e=>{if(e.target.id==="addon")addon=e.target.checked});
-$("detail").addEventListener("click",e=>{if(e.target.closest("[data-rn]")){if(cur)rnopen(cur);return}const u=e.target.closest("[data-up]");if(!u)return;tier=u.dataset.up;closeBrand();chrome();grid();window.scrollTo(0,0)});
+$("detail").addEventListener("click",e=>{const dc=e.target.closest("[data-dc]");if(dc&&cur){const on=!favs.includes(cur.id);favs=on?favs.concat(cur.id):favs.filter(x=>x!==cur.id);saveCart();if(on)say(t().cAdd);dc.setAttribute("aria-pressed",on);dc.innerHTML=addLbl(on,1);hap();grid();return}if(e.target.closest("[data-rn]")){if(cur)rnopen(cur);return}const u=e.target.closest("[data-up]");if(!u)return;tier=u.dataset.up;closeBrand();chrome();grid();window.scrollTo(0,0)});
 $("mk").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;mkt=b.dataset.m;chrome();grid()});
 $("tiers").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;tier=b.dataset.t;hap();chrome();grid()});
 $("back").addEventListener("click",closeBrand);$("scrim").addEventListener("click",closeBrand);
@@ -504,7 +507,7 @@ $("kmore").textContent=L.kmore;$("kedit").textContent=L.kedit;$("kmore").disable
 g.classList.toggle("one",!!KB);if(KB&&KS.ready){const x=KS.v[KS.cur],on=inCartK(KS.id,KS.cur);$("kres-h").textContent="«"+KS.name+"»";$("kres-s").textContent=L.rnres;$("kmore").textContent=L.rnmore;$("kmore").disabled=KS.cur>=KS.v.length-1&&KS.seed>=5;$("kedit").textContent=on?L.rnin:L.rncart;
 g.innerHTML='<div class="kv" aria-label="'+esc(KS.name)+'"><img alt="" decoding="async" class="on" src="'+esc(x.img)+'"><span class="kcnt">'+(KS.seed*4+KS.cur+1)+'</span>'+WM+'</div>';return}
 if(!KS.ready){g.innerHTML=(KB?[0]:[0,1,2,3]).map(()=>'<div class="kv sk"></div>').join("");return}
-g.innerHTML=KS.v.map((x,i)=>'<button class="kv" type="button" data-i="'+i+'" aria-pressed="'+(KS.sel===i)+'" aria-label="'+(i+1)+'"><img alt="" decoding="async" src="'+esc(x.img)+'"><i>'+(i+1)+'</i><span class="kfav" role="button" aria-label="♥" data-kf="'+i+'" aria-pressed="'+inCartK(KS.id,i)+'">'+HEART+'</span>'+WM+'</button>').join("");
+g.innerHTML=KS.v.map((x,i)=>'<button class="kv" type="button" data-i="'+i+'" aria-pressed="'+(KS.sel===i)+'" aria-label="'+(i+1)+'"><img alt="" decoding="async" src="'+esc(x.img)+'"><i>'+(i+1)+'</i><span class="kfav" role="button" aria-label="♥" data-kf="'+i+'" aria-pressed="'+inCartK(KS.id,i)+'">'+(inCartK(KS.id,i)?'✓ '+esc(t().cIn):'+ '+esc(t().cAddS))+'</span>'+WM+'</button>').join("");
 g.querySelectorAll("img").forEach(im=>{if(im.complete)im.classList.add("on");else im.onload=()=>im.classList.add("on")})}
 async function kpoll(id){const L=t(),t0=Date.now();
 while(Date.now()-t0<75000){await new Promise(r=>setTimeout(r,1500));if(!KS||KS.id!==id)return;
@@ -520,7 +523,7 @@ KS={id:id,name:name,tag:tag,seed:seed,ready:false,v:[],sel:null};kgridDraw();kct
 setTimeout(()=>{try{$("kres").scrollIntoView({behavior:"smooth",block:"start"})}catch(e){}},60);
 try{const r=await fetch(SB_URL+"/rest/v1/custom_requests",{method:"POST",headers:Object.assign({"Content-Type":"application/json",Prefer:"return=minimal"},sbh()),body:JSON.stringify(Object.assign({id:id,name:name,tag:tag||null,cat:KB?(KB.cat||"other"):kcat,moods:KB?[]:kmoods,lang:lang,tg_id:u&&u.id?u.id:null,seed:seed},KB?{base:KB.id}:{}))});
 if(!r.ok)throw new Error(r.status);track("book",KB?"rename:"+KB.id:"konstruktor");kpoll(id)}catch(e){KS=null;kgridDraw();kcta();err.textContent=L.kerrSend}}
-$("kgrid").addEventListener("click",e=>{const f=e.target.closest(".kfav");if(f&&KS&&KS.ready){const i=+f.dataset.kf,x=KS.v[i];const on=toggleK({r:KS.id,i:i,img:x.img,n:KS.name,p:kprice()});f.setAttribute("aria-pressed",on);hap();return}const b=e.target.closest(".kv");if(!b||!KS||!KS.ready)return;KS.sel=+b.dataset.i;hap();kgridDraw();kcta()});
+$("kgrid").addEventListener("click",e=>{const f=e.target.closest(".kfav");if(f&&KS&&KS.ready){const i=+f.dataset.kf,x=KS.v[i];const on=toggleK({r:KS.id,i:i,img:x.img,n:KS.name,p:kprice()});f.setAttribute("aria-pressed",on);f.textContent=on?'✓ '+t().cIn:'+ '+t().cAddS;hap();return}const b=e.target.closest(".kv");if(!b||!KS||!KS.ready)return;KS.sel=+b.dataset.i;hap();kgridDraw();kcta()});
 $("kmore").addEventListener("click",()=>{if(!KS||!KS.ready)return;if(KB&&KS.cur<KS.v.length-1){KS.cur++;KS.sel=KS.cur;hap();kgridDraw();kcta();return}if(KS.seed>=5){$("kf-err").textContent=t().klimit;return}kreq(KS.name,KS.tag,KS.seed+1)});
 $("kedit").addEventListener("click",()=>{if(KB&&KS&&KS.ready){const x=KS.v[KS.cur];toggleK({r:KS.id,i:KS.cur,img:x.img,n:KS.name,p:kprice()});hap();kgridDraw();return}KS=null;kgridDraw();kcta();const n=$("kf-name");n.focus();n.scrollIntoView({behavior:"smooth",block:"center"})});
 $("kgo").addEventListener("click",async()=>{const L=t(),err=$("kf-err");err.textContent="";if(KS&&KS.manual){KS=null;kgridDraw();kcta();kclose();return}
@@ -582,7 +585,7 @@ function norm(d){return{contact:typeof d.contact==="string"?d.contact:"",tiers:A
 function fromSB(){return Promise.all([sbGet("brands?select=id,no,name,tier,market,cat,status,img,mock,palette,uz,ru&order=no"),sbGet("tiers?select=*&order=sort"),sbGet("settings?select=key,value")]).then(([b,t,s])=>{const st={};s.forEach(x=>st[x.key]=x.value);if(!b.length)throw new Error("empty");return norm({contact:st.contact,addon:st.addon,tiers:t,brands:b})})}
 function fromFile(){return fetch("brands.json",{cache:"no-store"}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(norm)}
 function apply(d){data=d;chrome();grid();if(cur){cur=data.brands.find(b=>b.id===cur.id)||null;if(cur)detail()}}
-(SB?fromSB().catch(fromFile):fromFile()).then(d=>{apply(d);track("open");$("ccount").textContent=cartN()||"";cloudLoad();const h=location.hash.slice(1);if(h==="create")kopen();else if(h.indexOf("c=")===0)openShared(h.slice(2));else if(h)openBrand(h)}).catch(()=>{$("grid").innerHTML='<p class="empty">'+esc(t().loadErr)+'</p>'});
+(SB?fromSB().catch(fromFile):fromFile()).then(d=>{apply(d);track("open");$("ccount").textContent=cartN()||"";cloudLoad();try{if(!localStorage.getItem('lb-tip1')){setTimeout(()=>say(t().cTip),2500);localStorage.setItem('lb-tip1','1')}}catch(e){}const h=location.hash.slice(1);if(h==="create")kopen();else if(h.indexOf("c=")===0)openShared(h.slice(2));else if(h)openBrand(h)}).catch(()=>{$("grid").innerHTML='<p class="empty">'+esc(t().loadErr)+'</p>'});
 function refresh(){if(!SB||document.hidden)return;sbGet("brands?select=id,status&order=no").then(rows=>{let ch=false;const m={};rows.forEach(r=>m[r.id]=r.status);data.brands.forEach(b=>{if(m[b.id]&&m[b.id]!==b.status){b.status=m[b.id];ch=true}});if(ch){grid();if(cur)detail()}}).catch(()=>{})}
 setInterval(refresh,20000);document.addEventListener("visibilitychange",refresh);
 }
