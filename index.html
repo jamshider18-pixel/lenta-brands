@@ -205,7 +205,7 @@ main{padding:26px 18px 48px}
 #kres{margin-top:26px;border-top:1px solid var(--line);padding-top:22px}
 #kres h3{margin:0 0 4px;font:600 18px/1.25 Unb,Manrope,sans-serif}
 .kres-s{margin:0 0 14px;color:var(--mist);font-size:13.5px}
-.kgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.kgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.kgrid.one{grid-template-columns:1fr}.kgrid.one .kv{border-radius:22px}.kcnt{position:absolute;right:10px;bottom:10px;padding:3px 9px;border-radius:10px;background:rgba(0,0,0,.55);color:#fff;font:600 12px Manrope,sans-serif}
 .kv{position:relative;border:0;padding:0;border-radius:18px;overflow:hidden;aspect-ratio:1;background:var(--soft);box-shadow:inset 0 0 0 1px var(--line);transition:transform .2s,box-shadow .2s}
 .kv img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;-webkit-touch-callout:none;user-select:none;-webkit-user-drag:none;pointer-events:none;opacity:0;transition:opacity .4s}
 .kv img.on{opacity:1}
@@ -364,6 +364,7 @@ kmanual:"Заявка принята ✅ Дизайнер вручную ада�
 cart:"Корзина",cartSub:"Сохраняйте понравившиеся, сравнивайте, лишнее убирайте.",cartEmpty:"Корзина пуста.<br>Нажмите ♥ на бренде или варианте — он появится здесь.",
 cartShare:"Поделиться, чтобы посоветоваться",cartSave:"Добавить в мою корзину",cartFriend:"Выбор друга",cartFriendSub:"Сохраните то, что понравилось вам.",
 cgoB:"Смотреть",cgoK:"Выбрать",cAdd:"Добавлено в корзину ♥",cDel:"Убрано",cCopied:"Ссылка скопирована",cShareTxt:"Какой больше нравится? Напиши своё мнение 🙏",kvar:"вариант"});
+Object.assign(T.uz,{rnres:"Yoqqan dizayn — sizning nomingiz bilan",rnmore:"Boshqa variant ↻",rncart:"Savatga ♥",rnin:"Savatda ✓"});Object.assign(T.ru,{rnres:"Понравившийся дизайн — с вашим названием",rnmore:"Другой вариант ↻",rncart:"В корзину ♥",rnin:"В корзине ✓"});
 const RN_MANUAL=["quyoncha", "arslon", "lumora", "zarrin", "kapalak", "polat", "ipakli", "bulbul", "olmacha", "yulduzcha", "tomchi", "igna", "ilmoq", "momiq", "tasma", "libos", "noza", "inju", "kashta", "ayla", "mila", "tolqin", "mazza", "nonvoy", "sabo", "tikuv", "aurelle", "velis"],RN_PRICE=85000,MANUAL_PRICE=120000;
 const tg=window.Telegram&&window.Telegram.WebApp;
 let WM='';try{const u=tg&&tg.initDataUnsafe&&tg.initDataUnsafe.user;if(u&&u.id)WM='<span class="wm" aria-hidden="true">ID '+String(u.id).replace(/\D/g,'')+'</span>'}catch(e){}
@@ -494,19 +495,21 @@ $("kf-cat").addEventListener("click",e=>{const b=e.target.closest("button");if(!
 $("kf-mood").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const m=b.dataset.m;kmoods=kmoods.includes(m)?kmoods.filter(x=>x!==m):kmoods.concat(m).slice(-2);hap();kdraw()});
 var KS=null;
 function kprice(){if(KB)return money(KB.manual?MANUAL_PRICE:RN_PRICE)+" "+t().cur;const x=data.tiers.find(z=>z.id==="custom");return x?money(x.price)+" "+t().cur:""}
-function kcta(){const L=t(),b=$("kgo");if(KS&&KS.manual){b.textContent=L.back;b.disabled=false;return}if(KS&&KS.ready&&KS.sel!=null){const pr=kprice();b.textContent=L.kchoose+" "+(KS.sel+1)+(pr?" — "+pr:"");b.disabled=false}else if(KS&&!KS.ready){b.textContent=L.kwait;b.disabled=true}else{b.textContent=L.kgo;b.disabled=false}}
+function kcta(){const L=t(),b=$("kgo");if(KS&&KS.manual){b.textContent=L.back;b.disabled=false;return}if(KS&&KS.ready&&KS.sel!=null){const pr=kprice();b.textContent=L.kchoose+(KB?"":" "+(KS.sel+1))+(pr?" — "+pr:"");b.disabled=false}else if(KS&&!KS.ready){b.textContent=L.kwait;b.disabled=true}else{b.textContent=L.kgo;b.disabled=false}}
 function kgridDraw(){const L=t(),g=$("kgrid");$("kres").hidden=!KS;$("kmsg").hidden=!(KS&&KS.manual);if(!KS)return;
 if(KS.manual){$("kres-h").textContent="«"+KS.name+"»";$("kres-s").textContent="";g.innerHTML="";$("kmsg").textContent=L.kmanual.replace("{n}",KS.name);$("kmore").disabled=true;$("kmore").textContent=L.kmore;$("kedit").textContent=L.kedit;return}
 $("kres-h").textContent="«"+KS.name+"»"+(KS.ready?" — "+KS.v.length+" "+L.kres:"");
 $("kres-s").textContent=KS.ready?L.kpick:L.kwait+" "+L.kwait2;
 $("kmore").textContent=L.kmore;$("kedit").textContent=L.kedit;$("kmore").disabled=!KS.ready||KS.seed>=5;
-if(!KS.ready){g.innerHTML=[0,1,2,3].map(()=>'<div class="kv sk"></div>').join("");return}
+g.classList.toggle("one",!!KB);if(KB&&KS.ready){const x=KS.v[KS.cur],on=inCartK(KS.id,KS.cur);$("kres-h").textContent="«"+KS.name+"»";$("kres-s").textContent=L.rnres;$("kmore").textContent=L.rnmore;$("kmore").disabled=KS.cur>=KS.v.length-1&&KS.seed>=5;$("kedit").textContent=on?L.rnin:L.rncart;
+g.innerHTML='<div class="kv" aria-label="'+esc(KS.name)+'"><img alt="" decoding="async" class="on" src="'+esc(x.img)+'"><span class="kcnt">'+(KS.seed*4+KS.cur+1)+'</span>'+WM+'</div>';return}
+if(!KS.ready){g.innerHTML=(KB?[0]:[0,1,2,3]).map(()=>'<div class="kv sk"></div>').join("");return}
 g.innerHTML=KS.v.map((x,i)=>'<button class="kv" type="button" data-i="'+i+'" aria-pressed="'+(KS.sel===i)+'" aria-label="'+(i+1)+'"><img alt="" decoding="async" src="'+esc(x.img)+'"><i>'+(i+1)+'</i><span class="kfav" role="button" aria-label="♥" data-kf="'+i+'" aria-pressed="'+inCartK(KS.id,i)+'">'+HEART+'</span>'+WM+'</button>').join("");
 g.querySelectorAll("img").forEach(im=>{if(im.complete)im.classList.add("on");else im.onload=()=>im.classList.add("on")})}
 async function kpoll(id){const L=t(),t0=Date.now();
 while(Date.now()-t0<75000){await new Promise(r=>setTimeout(r,1500));if(!KS||KS.id!==id)return;
 try{const r=await fetch(SB_URL+"/rest/v1/custom_requests?id=eq."+id+"&select=status,variants,err",{headers:sbh()});const j=await r.json();const x=j&&j[0];
-if(x&&x.status==="ready"&&Array.isArray(x.variants)&&x.variants.length){KS.ready=true;KS.v=x.variants.filter(v=>v&&okImg(v.img));KS.sel=null;kgridDraw();kcta();hap();track("filter","kres");return}
+if(x&&x.status==="ready"&&Array.isArray(x.variants)&&x.variants.length){KS.ready=true;KS.v=x.variants.filter(v=>v&&okImg(v.img));KS.sel=KB?0:null;KS.cur=0;kgridDraw();kcta();hap();track("filter","kres");return}
 if(x&&x.status==="manual"){KS.manual=true;KS.ready=false;kgridDraw();kcta();hap();return}
 if(x&&x.status==="error"){KS=null;kgridDraw();kcta();$("kf-err").textContent=x.err==="famous"?L.kfamous:x.err==="sold"?L.ksold:L.kerrName;return}}catch(e){}}
 if(KS&&KS.id===id){KS=null;kgridDraw();kcta();$("kf-err").textContent=L.kslow}}
@@ -518,8 +521,8 @@ setTimeout(()=>{try{$("kres").scrollIntoView({behavior:"smooth",block:"start"})}
 try{const r=await fetch(SB_URL+"/rest/v1/custom_requests",{method:"POST",headers:Object.assign({"Content-Type":"application/json",Prefer:"return=minimal"},sbh()),body:JSON.stringify(Object.assign({id:id,name:name,tag:tag||null,cat:KB?(KB.cat||"other"):kcat,moods:KB?[]:kmoods,lang:lang,tg_id:u&&u.id?u.id:null,seed:seed},KB?{base:KB.id}:{}))});
 if(!r.ok)throw new Error(r.status);track("book",KB?"rename:"+KB.id:"konstruktor");kpoll(id)}catch(e){KS=null;kgridDraw();kcta();err.textContent=L.kerrSend}}
 $("kgrid").addEventListener("click",e=>{const f=e.target.closest(".kfav");if(f&&KS&&KS.ready){const i=+f.dataset.kf,x=KS.v[i];const on=toggleK({r:KS.id,i:i,img:x.img,n:KS.name,p:kprice()});f.setAttribute("aria-pressed",on);hap();return}const b=e.target.closest(".kv");if(!b||!KS||!KS.ready)return;KS.sel=+b.dataset.i;hap();kgridDraw();kcta()});
-$("kmore").addEventListener("click",()=>{if(!KS||!KS.ready)return;if(KS.seed>=5){$("kf-err").textContent=t().klimit;return}kreq(KS.name,KS.tag,KS.seed+1)});
-$("kedit").addEventListener("click",()=>{KS=null;kgridDraw();kcta();const n=$("kf-name");n.focus();n.scrollIntoView({behavior:"smooth",block:"center"})});
+$("kmore").addEventListener("click",()=>{if(!KS||!KS.ready)return;if(KB&&KS.cur<KS.v.length-1){KS.cur++;KS.sel=KS.cur;hap();kgridDraw();kcta();return}if(KS.seed>=5){$("kf-err").textContent=t().klimit;return}kreq(KS.name,KS.tag,KS.seed+1)});
+$("kedit").addEventListener("click",()=>{if(KB&&KS&&KS.ready){const x=KS.v[KS.cur];toggleK({r:KS.id,i:KS.cur,img:x.img,n:KS.name,p:kprice()});hap();kgridDraw();return}KS=null;kgridDraw();kcta();const n=$("kf-name");n.focus();n.scrollIntoView({behavior:"smooth",block:"center"})});
 $("kgo").addEventListener("click",async()=>{const L=t(),err=$("kf-err");err.textContent="";if(KS&&KS.manual){KS=null;kgridDraw();kcta();kclose();return}
 if(KS&&KS.ready&&KS.sel!=null){const url="https://t.me/tayyor_brendlar_bot?start=kc_"+KS.id+"_"+KS.sel;track("book","kpick");
 if(inTg&&typeof tg.openTelegramLink==="function"){tg.openTelegramLink(url);setTimeout(()=>{try{tg.close()}catch(e){}},400)}else{window.open(url,"_blank")}return}
