@@ -675,7 +675,7 @@ const head='<div class="kbase" style="display:flex;margin:0 0 14px">'+(p.img&&ok
 const mgr='<button class="ps-btn" data-mgr>'+esc(L.pMgr)+'</button>';
 let h="";const os=s.ostatus;
 if(s.status==="new")h='<p class="ps-wait"><span class="kspin"></span>'+esc(L.pMaking)+'</p>';
-else if(s.status==="error")h='<p class="ps-warn">'+esc(s.err==="sold"?L.pSold:s.err==="limit"?L.pLimit:L.pErr)+'</p>'+mgr;
+else if(s.status==="error"){h='<p class="ps-warn">'+esc(s.err==="sold"?L.pSold:s.err==="limit"?L.pLimit:L.pErr)+'</p>'+mgr;if(!p.done){p.done=true;paySave(p)}}
 else if(s.status==="paid"){const f=s.files||{};h='<h4 class="ps-ok">'+esc(L.pPaid)+'</h4><p class="ps-note">'+esc(L.pPaid2)+'</p>'+(f.pdf?'<button class="ps-btn pri" data-dl="'+esc(f.pdf)+'">'+esc(L.pBook)+'</button>':'')+(f.zip?'<button class="ps-btn" data-dl="'+esc(f.zip)+'">'+esc(L.pZip)+'</button>':'')}
 else if(s.status==="cancel"||s.status==="cancelled"){h='<p class="ps-note">'+esc(L.pCaned)+'</p>';if(!p.done){p.done=true;paySave(p)}}
 else if(os==="expired"||os==="cancelled"){h='<p class="ps-warn">'+esc(L.pExp)+'</p>'+mgr;if(!p.done){p.done=true;paySave(p)}}
