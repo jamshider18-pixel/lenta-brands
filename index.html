@@ -259,6 +259,22 @@ main{padding:26px 18px 48px}
 .cs-act button{flex:1;min-height:48px;border-radius:14px;font-weight:700;font-size:14px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
 .cs-act button.pri{background:var(--brand);border-color:var(--brand);color:#fff}
 .cs-act button[hidden]{display:none}
+#psheet{position:fixed;inset:0;z-index:18;visibility:hidden}#psheet[data-open]{visibility:visible}
+#psheet .fs-sc{position:absolute;inset:0;background:rgba(10,10,14,.45);opacity:0;transition:opacity .25s}#psheet[data-open] .fs-sc{opacity:1}
+#psheet .cs-in{position:absolute;left:0;right:0;bottom:0;max-height:92vh;background:var(--bg);border-radius:24px 24px 0 0;padding:10px 18px calc(18px + env(safe-area-inset-bottom,0px));transform:translateY(100%);transition:transform .32s cubic-bezier(.2,.8,.2,1);max-width:620px;margin:0 auto;overflow:auto}
+#psheet[data-open] .cs-in{transform:none}
+#ps-body h4{margin:16px 0 4px;font:600 16px Unb,Manrope,sans-serif;color:var(--ink)}#ps-body h4.ps-ok{font-size:19px;margin-top:6px}
+.ps-note{margin:0 0 10px;font-size:13.5px;line-height:1.45;color:var(--mist)}
+.ps-warn{margin:0 0 12px;padding:12px 14px;border-radius:14px;background:#FDECEC;color:#8A1C1C;font-size:14px;line-height:1.45}
+.ps-row{display:flex;align-items:center;gap:10px;margin:8px 0;padding:12px 14px;border-radius:16px;background:var(--soft)}
+.ps-row div{flex:1;min-width:0}.ps-row span{display:block;font-size:12px;color:var(--mist)}.ps-row b{display:block;font:700 18px Manrope,sans-serif;letter-spacing:.02em;color:var(--ink);word-break:break-all}.ps-row small{display:block;font-size:12px;color:var(--mist)}
+.ps-row button{flex:none;border:0;border-radius:12px;min-height:40px;padding:0 14px;background:var(--ink);color:var(--bg);font-weight:700;font-size:13px}
+.ps-apps{display:flex;gap:10px;margin:10px 0 4px}.ps-apps button{flex:1;min-height:48px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-weight:700;font-size:15px}
+.ps-btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:50px;margin:10px 0 0;border-radius:14px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font-weight:700;font-size:15px;cursor:pointer;text-align:center}
+.ps-btn.pri{background:var(--brand);border-color:var(--brand);color:#fff}
+.ps-wait{display:flex;align-items:center;gap:10px;padding:18px 4px;font-size:15px;color:var(--ink)}
+.kspin{width:18px;height:18px;border-radius:50%;border:2.5px solid var(--line);border-top-color:var(--brand);animation:kspin .8s linear infinite}@keyframes kspin{to{transform:rotate(360deg)}}
+#paychip{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:12;border:0;border-radius:22px;min-height:44px;padding:0 18px;background:var(--ink);color:var(--bg);font:700 14px Manrope,sans-serif;box-shadow:0 6px 20px rgba(0,0,0,.25)}#paychip[hidden]{display:none}
 </style>
 </head>
 <body>
@@ -314,6 +330,12 @@ main{padding:26px 18px 48px}
 </div>
 <div class="kcta"><button id="kgo">Variantlarni ko'rish</button></div>
 <div id="msg" role="status"></div>
+<button id="paychip" hidden></button>
+<div id="psheet" role="dialog" aria-modal="true" aria-labelledby="ps-h"><div class="fs-sc" id="ps-sc"></div><div class="cs-in">
+  <div style="width:40px;height:4px;border-radius:2px;background:var(--line);margin:0 auto 10px"></div>
+  <div class="cs-hd"><h3 id="ps-h">To'lov</h3><button id="ps-x" aria-label="×">×</button></div>
+  <div id="ps-body"></div>
+</div></div>
 <div id="csheet" role="dialog" aria-modal="true" aria-labelledby="cs-h"><div class="fs-sc" id="cs-sc"></div><div class="cs-in">
   <div style="width:40px;height:4px;border-radius:2px;background:var(--line);margin:0 auto 10px"></div>
   <div class="cs-hd"><h3 id="cs-h">Savat</h3><button id="cs-x" aria-label="×">×</button></div>
@@ -428,7 +450,7 @@ const pal=Array.isArray(b.palette)?b.palette.map(col):[];const mock=b.mock&&okIm
 $("detail").innerHTML=pv(b,true)+
 (b.status==="available"?'<button class="dcart" type="button" data-dc aria-pressed="'+favs.includes(b.id)+'">'+addLbl(favs.includes(b.id),1)+'</button>':'')+'<div class="d-price"><b>'+esc(price(b))+'</b>'+(b.status==="available"?'<span>'+esc(L.sun)+'</span>':'')+'</div>'+
 '<div class="d-head"><h2 id="d-name">'+esc(b.name)+' — '+esc(b[lang][0])+'</h2><p class="slog">'+esc(b[lang][1])+'</p><div class="pills"><span>'+esc(x?x[lang][0]:'')+'</span><span>'+esc(L.mk[b.market]||"")+'</span></div></div>'+
-(b.status==="available"?'<button class="rnb" type="button" data-rn><i>✎</i><div><b>'+esc(L.rnb)+' — '+esc(money(RN_MANUAL.includes(b.id)?MANUAL_PRICE:RN_PRICE))+' '+esc(L.cur)+'</b><span>'+esc(RN_MANUAL.includes(b.id)?L.rnbm:L.rnb2)+'</span></div></button>':'')+
+(b.status==="available"?'<button class="rnb" type="button" data-rn><i>✎</i><div><b>'+esc(L.rnb)+' — '+esc(money(rnPrice(b)))+' '+esc(L.cur)+'</b><span>'+esc(RN_MANUAL.includes(b.id)?L.rnbm:L.rnb2)+'</span></div></button>':'')+
 '<div class="perk"><div><b>'+esc(L.perk1[0])+'</b>'+esc(L.perk1[1])+'</div><div><b>'+esc(L.perk2[0])+'</b>'+esc(L.perk2[1])+'</div></div>'+
 '<div class="blk"><h3>'+esc(L.idea)+'</h3><p>'+esc(b[lang][2])+'</p></div>'+
 (pal.length?'<div class="blk"><h3>'+esc(L.colors)+'</h3><div class="dots">'+pal.map(c=>'<span style="background:'+c+'"></span>').join("")+'</div></div>':'')+
@@ -450,7 +472,7 @@ function closeBrand(){cur=null;$("sheet").removeAttribute("data-open");document.
 
 let mt;function say(s){const m=$("msg");m.textContent=s;m.setAttribute("data-open","");clearTimeout(mt);mt=setTimeout(()=>m.removeAttribute("data-open"),5000)}
 
-function buy(){if(!cur||cur.status!=="available")return;const L=t(),x=tierOf(cur);
+function buy(){if(!cur||cur.status!=="available")return;const L=t(),x=tierOf(cur);if(canPayInApp()){payStart({kind:"brand",ref:cur.id,addon:addon,name:cur.name,img:cur.img,price:price(cur)});return}
 const BOT="tayyor_brendlar_bot";track("book",cur.id);
 const url="https://t.me/"+BOT+"?start="+encodeURIComponent("b_"+cur.id+(addon?"_p":""));
 if(inTg&&typeof tg.openTelegramLink==="function"){try{tg.openTelegramLink(url);if(tg.close)setTimeout(()=>{try{tg.close()}catch(e){}},300);return}catch(e){}}
@@ -490,14 +512,15 @@ const pr=kprice();$("kf-price").innerHTML=pr?esc(L.kprice)+': <b>'+esc(pr)+'</b>
 var KB=null;
 function kmode(){const L=t(),f=$("kform");if(KB){f.setAttribute("data-mode","rn");$("kf-h").textContent=L.rnh;$("t-ktag").textContent=L.rntag;$("t-ktag2").textContent="";$("kf-tag").placeholder="";
 $("kbase").innerHTML=(KB.img&&okImg(KB.img)?'<img alt="" src="'+esc(KB.img)+'">':'')+'<div><span>'+esc(L.rnbase)+'</span><b>'+esc(KB.name)+'</b></div>'}else{f.removeAttribute("data-mode");$("kf-h").textContent=L.kh;$("t-ktag").textContent=L.ktag;$("t-ktag2").textContent=L.ktag2||"";$("kf-tag").placeholder="AYOLLAR KIYIMI"}}
-function rnopen(b){KB={id:b.id,name:b.name,img:b.img,cat:b.cat,manual:RN_MANUAL.includes(b.id)};KS=null;$("kf-name").value="";$("kf-tag").value="";kgridDraw();kopen(true);track("kform","rename:"+b.id)}
+function rnPrice(b){return Math.max(RN_MANUAL.includes(b.id)?MANUAL_PRICE:RN_PRICE,(tierOf(b)||{}).price||0)}
+function rnopen(b){KB={id:b.id,name:b.name,img:b.img,cat:b.cat,manual:RN_MANUAL.includes(b.id),p:rnPrice(b)};KS=null;$("kf-name").value="";$("kf-tag").value="";kgridDraw();kopen(true);track("kform","rename:"+b.id)}
 function kopen(rn){if(rn!==true)KB=null;hap();if(rn!==true)track("kform");$("kf-err").textContent="";kdraw();$("kform").setAttribute("data-open","");document.body.style.overflow="hidden";if(tg&&tg.BackButton&&inTg){try{tg.BackButton.show()}catch(e){}}}
 function kclose(){$("kform").removeAttribute("data-open");if(!cur)document.body.style.overflow="";if(tg&&tg.BackButton&&inTg&&!cur){try{tg.BackButton.hide()}catch(e){}}}
 $("kopen").addEventListener("click",kopen);$("kback").addEventListener("click",kclose);
 $("kf-cat").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;kcat=b.dataset.k;hap();kdraw()});
 $("kf-mood").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const m=b.dataset.m;kmoods=kmoods.includes(m)?kmoods.filter(x=>x!==m):kmoods.concat(m).slice(-2);hap();kdraw()});
 var KS=null;
-function kprice(){if(KB)return money(KB.manual?MANUAL_PRICE:RN_PRICE)+" "+t().cur;const x=data.tiers.find(z=>z.id==="custom");return x?money(x.price)+" "+t().cur:""}
+function kprice(){if(KB)return money(KB.p)+" "+t().cur;const x=data.tiers.find(z=>z.id==="custom");return x?money(x.price)+" "+t().cur:""}
 function kcta(){const L=t(),b=$("kgo");if(KS&&KS.manual){b.textContent=L.back;b.disabled=false;return}if(KS&&KS.ready&&KS.sel!=null){const pr=kprice();b.textContent=L.kchoose+(KB?"":" "+(KS.sel+1))+(pr?" — "+pr:"");b.disabled=false}else if(KS&&!KS.ready){b.textContent=L.kwait;b.disabled=true}else{b.textContent=L.kgo;b.disabled=false}}
 function kgridDraw(){const L=t(),g=$("kgrid");$("kres").hidden=!KS;$("kmsg").hidden=!(KS&&KS.manual);if(!KS)return;
 if(KS.manual){$("kres-h").textContent="«"+KS.name+"»";$("kres-s").textContent="";g.innerHTML="";$("kmsg").textContent=L.kmanual.replace("{n}",KS.name);$("kmore").disabled=true;$("kmore").textContent=L.kmore;$("kedit").textContent=L.kedit;return}
@@ -514,7 +537,7 @@ while(Date.now()-t0<75000){await new Promise(r=>setTimeout(r,1500));if(!KS||KS.i
 try{const r=await fetch(SB_URL+"/rest/v1/custom_requests?id=eq."+id+"&select=status,variants,err",{headers:sbh()});const j=await r.json();const x=j&&j[0];
 if(x&&x.status==="ready"&&Array.isArray(x.variants)&&x.variants.length){KS.ready=true;KS.v=x.variants.filter(v=>v&&okImg(v.img));KS.sel=KB?0:null;KS.cur=0;kgridDraw();kcta();hap();track("filter","kres");return}
 if(x&&x.status==="manual"){KS.manual=true;KS.ready=false;kgridDraw();kcta();hap();return}
-if(x&&x.status==="error"){KS=null;kgridDraw();kcta();$("kf-err").textContent=x.err==="famous"?L.kfamous:x.err==="sold"?L.ksold:L.kerrName;return}}catch(e){}}
+if(x&&x.status==="error"){KS=null;kgridDraw();kcta();$("kf-err").textContent=x.err==="famous"?L.kfamous:x.err==="sold"?L.ksold:x.err==="same"?L.ksame:L.kerrName;return}}catch(e){}}
 if(KS&&KS.id===id){KS=null;kgridDraw();kcta();$("kf-err").textContent=L.kslow}}
 async function kreq(name,tag,seed){const L=t(),err=$("kf-err");err.textContent="";
 const id=Array.from(crypto.getRandomValues(new Uint8Array(10)),b=>"abcdefghijklmnopqrstuvwxyz0123456789"[b%36]).join("");
@@ -527,6 +550,7 @@ $("kgrid").addEventListener("click",e=>{const f=e.target.closest(".kfav");if(f&&
 $("kmore").addEventListener("click",()=>{if(!KS||!KS.ready)return;if(KB&&KS.cur<KS.v.length-1){KS.cur++;KS.sel=KS.cur;hap();kgridDraw();kcta();return}if(KS.seed>=5){$("kf-err").textContent=t().klimit;return}kreq(KS.name,KS.tag,KS.seed+1)});
 $("kedit").addEventListener("click",()=>{if(KB&&KS&&KS.ready){const x=KS.v[KS.cur];toggleK({r:KS.id,i:KS.cur,img:x.img,n:KS.name,p:kprice()});hap();kgridDraw();return}KS=null;kgridDraw();kcta();const n=$("kf-name");n.focus();n.scrollIntoView({behavior:"smooth",block:"center"})});
 $("kgo").addEventListener("click",async()=>{const L=t(),err=$("kf-err");err.textContent="";if(KS&&KS.manual){KS=null;kgridDraw();kcta();kclose();return}
+if(KS&&KS.ready&&KS.sel!=null&&canPayInApp()){const v=KS.v[KS.sel];const it={kind:"kc",ref:KS.id+"_"+KS.sel,name:"«"+KS.name+"»",img:v&&v.img,price:kprice()};kclose();payStart(it);return}
 if(KS&&KS.ready&&KS.sel!=null){const url="https://t.me/tayyor_brendlar_bot?start=kc_"+KS.id+"_"+KS.sel;track("book","kpick");
 if(inTg&&typeof tg.openTelegramLink==="function"){tg.openTelegramLink(url);setTimeout(()=>{try{tg.close()}catch(e){}},400)}else{window.open(url,"_blank")}return}
 if(KS&&KS.ready&&KS.sel==null){err.textContent=L.kpick;return}
@@ -564,7 +588,7 @@ function kcLink(r,i){return "https://t.me/tayyor_brendlar_bot?start=kc_"+r+"_"+i
 $("cartb").addEventListener("click",copen);$("cs-x").addEventListener("click",cclose);$("cs-sc").addEventListener("click",cclose);
 $("cs-list").addEventListener("click",e=>{const L=t(),list=citems();const x=e.target.closest("[data-cx]");if(x){const it=list[+x.dataset.cx];if(it.t==="b")favs=favs.filter(z=>z!==it.id);else kitems=kitems.filter(z=>!(z.r===it.r&&z.i===it.i));hap();saveCart();grid();say(L.cDel);return}
 const b=e.target.closest("[data-cb]");if(b){const id=b.dataset.cb;cclose();openBrand(id);return}
-const k=e.target.closest("[data-ck]");if(k){const it=list[+k.dataset.ck];track("book","kpick-cart");const url=kcLink(it.r,it.i);if(inTg&&typeof tg.openTelegramLink==="function"){tg.openTelegramLink(url);setTimeout(()=>{try{tg.close()}catch(e){}},400)}else window.open(url,"_blank")}});
+const k=e.target.closest("[data-ck]");if(k){const it=list[+k.dataset.ck];track("book","kpick-cart");if(canPayInApp()){cclose();payStart({kind:"kc",ref:it.r+"_"+it.i,name:"«"+(it.n||"")+"»",img:it.img,price:it.p});return}const url=kcLink(it.r,it.i);if(inTg&&typeof tg.openTelegramLink==="function"){tg.openTelegramLink(url);setTimeout(()=>{try{tg.close()}catch(e){}},400)}else window.open(url,"_blank")}});
 $("cs-share").addEventListener("click",async()=>{const L=t(),list=citems();if(!list.length)return;
 const code=list.map(x=>x.t==="b"?"b."+x.id:"k."+x.r+"."+x.i).join(",");const url="https://jamshider18-pixel.github.io/lenta-brands/#c="+encodeURIComponent(code);track("filter","cart-share",{n:list.length});
 if(inTg&&typeof tg.openTelegramLink==="function"){tg.openTelegramLink("https://t.me/share/url?url="+encodeURIComponent(url)+"&text="+encodeURIComponent(L.cShareTxt));return}
@@ -573,8 +597,70 @@ try{await navigator.clipboard.writeText(L.cShareTxt+" "+url);say(L.cCopied)}catc
 $("cs-save").addEventListener("click",()=>{if(!SHARED)return;SHARED.forEach(x=>{if(x.t==="b"){if(!favs.includes(x.id))favs.push(x.id)}else if(!inCartK(x.r,x.i))kitems.push({r:x.r,i:x.i,img:x.img,n:x.n,p:x.p})});SHARED=null;saveCart();grid();cdraw();say(t().cAdd)});
 async function openShared(code){const parts=decodeURIComponent(code).split(",").slice(0,30);const out=[],rids=[];
 parts.forEach(s=>{const a=s.split(".");if(a[0]==="b"&&/^[a-z0-9_-]+$/.test(a[1]||""))out.push({t:"b",id:a[1]});else if(a[0]==="k"&&/^[a-z0-9]{6,20}$/.test(a[1]||"")&&/^\d$/.test(a[2]||"")){out.push({t:"k",r:a[1],i:+a[2]});if(!rids.includes(a[1]))rids.push(a[1])}});
-if(rids.length){try{const rows=await sbGet("custom_requests?id=in.("+rids.join(",")+")&select=id,name,variants,base");out.forEach(x=>{if(x.t!=="k")return;const r=rows.find(z=>z.id===x.r);const v=r&&Array.isArray(r.variants)&&r.variants[x.i];if(v&&okImg(v.img)){x.img=v.img;x.n=r.name;x.p=money(r.base?(RN_MANUAL.includes(r.base)?MANUAL_PRICE:RN_PRICE):((data.tiers.find(z=>z.id==="custom")||{}).price||0))+" "+t().cur}})}catch(e){}}
+if(rids.length){try{const rows=await sbGet("custom_requests?id=in.("+rids.join(",")+")&select=id,name,variants,base");out.forEach(x=>{if(x.t!=="k")return;const r=rows.find(z=>z.id===x.r);const v=r&&Array.isArray(r.variants)&&r.variants[x.i];if(v&&okImg(v.img)){x.img=v.img;x.n=r.name;x.p=money(r.base?rnPrice(data.brands.find(z=>z.id===r.base)||{id:r.base}):((data.tiers.find(z=>z.id==="custom")||{}).price||0))+" "+t().cur}})}catch(e){}}
 SHARED=out.filter(x=>x.t==="b"||x.img);copen()}
+
+Object.assign(T.uz,{pH:"To'lov",pNo:"Ariza №",pMaking:"Ariza tayyorlanmoqda…",p1:"1. Kartaga o'tkazing",p1b:"Click yoki Payme'da to'lang — karta va summani nusxalab qo'ying.",pCard:"Karta raqami",pSum:"Summa",pCopy:"Nusxa",pCopied:"Nusxalandi ✓",
+p2:"2. Chekni yuklang",p2b:"To'lov chekining skrinshotini tanlang.",pUp:"📎 Chek skrinshotini tanlash",pUping:"Yuklanmoqda…",pHold:"Brend siz uchun bron qilindi — {h} gacha.",
+pChk:"Chek tekshirilmoqda 🔎",pChk2:"Odatda 15–30 daqiqa (ish vaqtida). Ilovani yopishingiz mumkin — tasdiqlangach fayllar shu yerda va botda bo'ladi.",
+pPaid:"To'lov qabul qilindi 🎉",pPaid2:"Brend endi sizniki. Fayllarni yuklab oling — ular botga ham yuborildi.",pBook:"📘 Brendbuk (PDF)",pZip:"🗂 Barcha fayllar (ZIP)",
+pBad:"⚠️ Chek tasdiqlanmadi: summa yoki qabul qiluvchi mos emas. To'g'ri chekni qayta yuklang.",pErr:"Ariza ochilmadi. Qayta urinib ko'ring yoki menejerga yozing.",pSold:"Bu brend hozirgina bron qilindi yoki sotildi. Boshqasini tanlang.",
+pExp:"Bron muddati tugadi. Brendni qaytadan tanlang.",pMgr:"💬 Menejer",pChip:"🧾 To'lovni davom ettirish",pFile:"Fayl 10 MB dan katta bo'lmasin.",pLimit:"Sizda allaqachon 2 ta faol bron bor. Avval ulardan birini to'lang yoki menejerga yozing.",ksame:"Bu nom asl brend nomiga juda o'xshash. O'zingizning boshqa nomingizni yozing."});
+Object.assign(T.ru,{pH:"Оплата",pNo:"Заявка №",pMaking:"Оформляем заявку…",p1:"1. Переведите на карту",p1b:"Оплатите в Click или Payme — скопируйте номер карты и сумму.",pCard:"Номер карты",pSum:"Сумма",pCopy:"Копировать",pCopied:"Скопировано ✓",
+p2:"2. Загрузите чек",p2b:"Выберите скриншот чека об оплате.",pUp:"📎 Выбрать скриншот чека",pUping:"Загружаем…",pHold:"Бренд забронирован за вами до {h}.",
+pChk:"Чек на проверке 🔎",pChk2:"Обычно 15–30 минут в рабочее время. Можно закрыть приложение — после подтверждения файлы будут здесь и в боте.",
+pPaid:"Оплата получена 🎉",pPaid2:"Бренд теперь ваш. Скачайте файлы — они также отправлены в бот.",pBook:"📘 Брендбук (PDF)",pZip:"🗂 Все файлы (ZIP)",
+pBad:"⚠️ Чек не подтверждён: сумма или получатель не совпадают. Загрузите правильный чек.",pErr:"Не удалось оформить заявку. Попробуйте ещё раз или напишите менеджеру.",pSold:"Этот бренд только что забронировали или продали. Выберите другой.",
+pExp:"Срок брони истёк. Выберите бренд заново.",pMgr:"💬 Менеджер",pChip:"🧾 Продолжить оплату",pFile:"Файл должен быть не больше 10 МБ.",pLimit:"У вас уже 2 активные брони. Сначала оплатите одну из них или напишите менеджеру.",ksame:"Это название слишком похоже на исходный бренд. Введите своё, другое название."});
+let PAY=null,payT=null;
+function payList(){try{return JSON.parse(localStorage.getItem('lb-pay')||'[]')}catch(e){return[]}}
+function paySave(p){try{const l=payList().filter(x=>x.id!==p.id);l.unshift({id:p.id,name:p.name,img:p.img,price:p.price,t:p.t||Date.now(),done:!!p.done});localStorage.setItem('lb-pay',JSON.stringify(l.slice(0,10)))}catch(e){}payChip()}
+function payChip(){const c=$("paychip");if(!c)return;const p=payList().find(x=>!x.done&&Date.now()-x.t<48*3600e3);c.hidden=!p||!!PAY;c.textContent=t().pChip;c.dataset.id=p?p.id:""}
+function canPayInApp(){return inTg&&tg.initData&&tg.initData.length>20}
+async function rpc(fn,args){const r=await fetch(SB_URL+"/rest/v1/rpc/"+fn,{method:"POST",headers:Object.assign({"Content-Type":"application/json"},sbh()),body:JSON.stringify(args)});if(!r.ok)throw new Error(r.status);const x=await r.text();return x?JSON.parse(x):null}
+async function payStart(it){hap();const id="ap"+Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+PAY=Object.assign({id:id,st:{status:"new"},t:Date.now()},it);paySave(PAY);popen();
+try{await rpc("app_order_create",{p_id:id,p_kind:it.kind,p_ref:it.ref,p_init:tg.initData,p_lang:lang,p_addon:!!it.addon});track("book","app:"+it.kind)}catch(e){PAY.st={status:"error",err:"fail"};pdraw();return}
+ppoll()}
+async function ppoll(){clearTimeout(payT);if(!PAY||!$("psheet").hasAttribute("data-open"))return;
+try{const s=await rpc("app_order_get",{p_id:PAY.id});if(s){const ch=JSON.stringify(s)!==JSON.stringify(PAY.st);PAY.st=s;if(ch){if(s.status==="paid"){PAY.done=true;paySave(PAY);hap()}pdraw()}}}catch(e){}
+const st=PAY.st.status;payT=setTimeout(ppoll,st==="new"?1200:st==="paid"||st==="error"?60000:4000)}
+function popen(){$("psheet").setAttribute("data-open","");document.body.style.overflow="hidden";pdraw();payChip();ppoll()}
+function pclose(){$("psheet").removeAttribute("data-open");clearTimeout(payT);if(!cur&&!$("csheet").hasAttribute("data-open"))document.body.style.overflow="";PAY=null;payChip()}
+function copyTxt(s,btn){const L=t();const ok=()=>{if(btn){const o=btn.textContent;btn.textContent=L.pCopied;setTimeout(()=>btn.textContent=o,1600)}hap()};
+try{navigator.clipboard.writeText(s).then(ok,()=>{prompt("",s)})}catch(e){prompt("",s)}}
+function openExt(u){if(inTg&&typeof tg.openLink==="function"){try{tg.openLink(u);return}catch(e){}}window.open(u,"_blank")}
+function pdraw(){const L=t(),p=PAY;if(!p)return;const s=p.st||{},b=$("ps-body");$("ps-h").textContent=s.order_no?L.pNo+s.order_no:L.pH;
+const head='<div class="kbase" style="display:flex;margin:0 0 14px">'+(p.img&&okImg(p.img)?'<img alt="" src="'+esc(p.img)+'">':'')+'<div><b>'+esc(p.name||"")+'</b><span>'+esc(s.price?money(s.price)+" "+L.cur:(p.price||""))+'</span></div></div>';
+const mgr='<button class="ps-btn" data-mgr>'+esc(L.pMgr)+'</button>';
+let h="";const os=s.ostatus;
+if(s.status==="new")h='<p class="ps-wait"><span class="kspin"></span>'+esc(L.pMaking)+'</p>';
+else if(s.status==="error")h='<p class="ps-warn">'+esc(s.err==="sold"?L.pSold:s.err==="limit"?L.pLimit:L.pErr)+'</p>'+mgr;
+else if(s.status==="paid"){const f=s.files||{};h='<h4 class="ps-ok">'+esc(L.pPaid)+'</h4><p class="ps-note">'+esc(L.pPaid2)+'</p>'+(f.pdf?'<button class="ps-btn pri" data-dl="'+esc(f.pdf)+'">'+esc(L.pBook)+'</button>':'')+(f.zip?'<button class="ps-btn" data-dl="'+esc(f.zip)+'">'+esc(L.pZip)+'</button>':'')}
+else if(os==="expired"||os==="cancelled")h='<p class="ps-warn">'+esc(L.pExp)+'</p>'+mgr;
+else if(s.status==="receipt"||s.status==="checking")h='<h4 class="ps-ok">'+esc(L.pChk)+'</h4><p class="ps-note">'+esc(L.pChk2)+'</p>'+mgr;
+else{const digits=(s.card||"").replace(/\D/g,"");const until=s.until?new Date(s.until).toLocaleString(lang==="ru"?"ru-RU":"uz-UZ",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"}):"";
+h=(s.status==="badrcpt"?'<p class="ps-warn">'+esc(L.pBad)+'</p>':'')+
+'<h4>'+esc(L.p1)+'</h4><p class="ps-note">'+esc(L.p1b)+'</p>'+
+(s.card?'<div class="ps-row"><div><span>'+esc(L.pCard)+'</span><b>'+esc(s.card)+'</b>'+(s.card_name?'<small>'+esc(s.card_name)+'</small>':'')+'</div><button data-cp="'+esc(digits)+'">'+esc(L.pCopy)+'</button></div>':'')+
+'<div class="ps-row"><div><span>'+esc(L.pSum)+'</span><b>'+esc(money(s.price||0)+" "+L.cur)+'</b></div><button data-cp="'+esc(String(s.price||0))+'">'+esc(L.pCopy)+'</button></div>'+
+'<div class="ps-apps"><button data-app="click">🔵 Click</button><button data-app="payme">🟢 Payme</button></div>'+
+'<h4>'+esc(L.p2)+'</h4><p class="ps-note">'+esc(L.p2b)+'</p>'+
+'<label class="ps-btn pri ps-up">'+esc(p.uping?L.pUping:L.pUp)+'<input type="file" id="ps-file" accept="image/*,application/pdf" hidden></label>'+
+(until?'<p class="ps-note">⏳ '+esc(L.pHold.replace("{h}",until))+'</p>':'')+mgr}
+b.innerHTML=head+h}
+$("ps-x").addEventListener("click",pclose);$("ps-sc").addEventListener("click",pclose);
+$("paychip").addEventListener("click",()=>{const p=payList().find(x=>x.id===$("paychip").dataset.id);if(!p)return;PAY=Object.assign({st:{status:"ordered"}},p);popen()});
+$("ps-body").addEventListener("click",e=>{const L=t();const c=e.target.closest("[data-cp]");if(c){copyTxt(c.dataset.cp,c);return}
+const a=e.target.closest("[data-app]");if(a){track("book","pay-"+a.dataset.app);openExt("https://jamshider18-pixel.github.io/lenta-brands/pay.html?l="+lang+"&app="+a.dataset.app);return}
+const d=e.target.closest("[data-dl]");if(d){openExt(d.dataset.dl);return}
+if(e.target.closest("[data-mgr]")){const u="https://t.me/jamshiderkinov18";if(inTg&&tg.openTelegramLink)tg.openTelegramLink(u);else window.open(u,"_blank")}});
+$("ps-body").addEventListener("change",async e=>{if(e.target.id!=="ps-file"||!PAY)return;const f=e.target.files&&e.target.files[0];if(!f)return;const L=t();
+if(f.size>10*1024*1024){say(L.pFile);return}PAY.uping=true;pdraw();
+const ext=(f.name.split(".").pop()||"jpg").toLowerCase().replace(/[^a-z0-9]/g,"").slice(0,5)||"jpg";const path=PAY.id+"_"+Date.now().toString(36)+"."+ext;
+try{const r=await fetch(SB_URL+"/storage/v1/object/receipts/"+path,{method:"POST",headers:Object.assign({"Content-Type":f.type||"image/jpeg"},sbh()),body:f});if(!r.ok)throw new Error(r.status);
+await rpc("app_order_receipt",{p_id:PAY.id,p_path:path});PAY.st=Object.assign({},PAY.st,{status:"receipt"});track("book","receipt-app");hap()}catch(err){say(L.pErr)}
+PAY.uping=false;pdraw();ppoll()});
 const SB_URL="https://hpayaehryjifgicmadpp.supabase.co",SB_KEY="sb_publishable_4WwLO7rTYtZmFh2DZwY3ZA_TXfQ8wLT";
 const SB=SB_URL.indexOf("https://")===0&&SB_KEY.length>20;
 chrome();
@@ -585,7 +671,7 @@ function norm(d){return{contact:typeof d.contact==="string"?d.contact:"",tiers:A
 function fromSB(){return Promise.all([sbGet("brands?select=id,no,name,tier,market,cat,status,img,mock,palette,uz,ru&order=no"),sbGet("tiers?select=*&order=sort"),sbGet("settings?select=key,value")]).then(([b,t,s])=>{const st={};s.forEach(x=>st[x.key]=x.value);if(!b.length)throw new Error("empty");return norm({contact:st.contact,addon:st.addon,tiers:t,brands:b})})}
 function fromFile(){return fetch("brands.json",{cache:"no-store"}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(norm)}
 function apply(d){data=d;chrome();grid();if(cur){cur=data.brands.find(b=>b.id===cur.id)||null;if(cur)detail()}}
-(SB?fromSB().catch(fromFile):fromFile()).then(d=>{apply(d);track("open");$("ccount").textContent=cartN()||"";cloudLoad();try{if(!localStorage.getItem('lb-tip1')){setTimeout(()=>say(t().cTip),2500);localStorage.setItem('lb-tip1','1')}}catch(e){}const h=location.hash.slice(1);if(h==="create")kopen();else if(h.indexOf("c=")===0)openShared(h.slice(2));else if(h)openBrand(h)}).catch(()=>{$("grid").innerHTML='<p class="empty">'+esc(t().loadErr)+'</p>'});
+(SB?fromSB().catch(fromFile):fromFile()).then(d=>{apply(d);track("open");$("ccount").textContent=cartN()||"";cloudLoad();payChip();try{if(!localStorage.getItem('lb-tip1')){setTimeout(()=>say(t().cTip),2500);localStorage.setItem('lb-tip1','1')}}catch(e){}const h=location.hash.slice(1);if(h==="create")kopen();else if(h.indexOf("c=")===0)openShared(h.slice(2));else if(h)openBrand(h)}).catch(()=>{$("grid").innerHTML='<p class="empty">'+esc(t().loadErr)+'</p>'});
 function refresh(){if(!SB||document.hidden)return;sbGet("brands?select=id,status&order=no").then(rows=>{let ch=false;const m={};rows.forEach(r=>m[r.id]=r.status);data.brands.forEach(b=>{if(m[b.id]&&m[b.id]!==b.status){b.status=m[b.id];ch=true}});if(ch){grid();if(cur)detail()}}).catch(()=>{})}
 setInterval(refresh,20000);document.addEventListener("visibilitychange",refresh);
 }
