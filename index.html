@@ -195,7 +195,8 @@ main{padding:26px 18px 48px}
 .pk label{display:flex;gap:12px;align-items:flex-start;cursor:pointer;background:var(--soft);padding:12px;border-radius:12px}
 .pk input{width:22px;height:22px;margin:1px 0 0;accent-color:var(--brand);flex:none}
 .pk div{display:flex;flex-direction:column}
-.pk span{font-size:13px;color:var(--mist)}
+.pk span{font-size:13px;color:var(--mist)}.pk-pr{font-style:normal;margin-top:6px;font-weight:700;font-size:14px;color:var(--ink,inherit)}.pk-pr s{font-weight:500;color:var(--mist);margin-right:4px}.pk-set{display:block;margin:8px 2px 0;font-size:12.5px;color:var(--brand);text-decoration:none}
+
 .note{font-size:13px;color:var(--mist);margin:14px 0 0}
 .cta{position:fixed;left:0;right:0;bottom:0;padding:10px 18px calc(12px + env(safe-area-inset-bottom,0px));background:var(--bg);box-shadow:0 -6px 18px -12px rgba(0,0,0,.3);z-index:11;transform:translateY(110%);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
 #sheet[data-open] ~ .cta{transform:none}
@@ -456,7 +457,12 @@ function flag(b){return b.status!=="available"?'<span class="flag" data-st="'+es
 function okImg(u){return /^(previews\/)?[a-z0-9_-]+\.(jpg|png|webp)$/.test(u)||/^https:\/\/[a-z0-9]+\.supabase\.co\/storage\/v1\/object\/public\/previews\/[A-Za-z0-9_.\/-]+\.(jpg|jpeg|png|webp)(\?v=[A-Za-z0-9]+)?$/.test(u)}
 function pv(b,big){const x=tierOf(b);const img=b.img&&okImg(b.img)?'<img src="'+esc(b.img)+'" alt="'+esc(b.name)+'" '+(big?'':'loading="lazy" ')+'decoding="async">':'<div style="position:absolute;inset:0;display:grid;place-items:center;font:800 22px Manrope,sans-serif">'+esc(b.name)+'</div>';return '<div class="pv">'+img+(x?'<span class="lbl" data-t="'+esc(b.tier)+'">'+esc(x[lang][0])+'</span>':'')+flag(b)+WM+'</div>'}
 function tierOf(b){return data.tiers.find(x=>x.id===b.tier)}
-function price(b){const L=t(),x=tierOf(b);return x?money(x.price)+" "+L.cur:""}
+const SETP=285000,SETD=20000;
+const SETT={uz:{h:"Brend + Set Tikuvchi 2",d:"10 m lenta · 100 birka · 5 list stiker · 100 ip — logotipingiz bilan",sep:"Faqat set kerakmi? Menejerga yozing ›"},ru:{h:"Бренд + Set Tikuvchi 2",d:"10 м ленты · 100 бирок · 5 листов стикеров · 100 ниток — с вашим логотипом",sep:"Нужен только сет? Напишите менеджеру ›"}};
+function bprice(b){const x=tierOf(b);return x?x.price+(addon&&b===cur?SETP-SETD:0):0}
+function setBlk(){const x=tierOf(cur);if(!x||cur.status!=="available")return"";const L=t(),S=SETT[lang==="ru"?"ru":"uz"],sep=x.price+SETP,tot=x.price+SETP-SETD;
+return'<div class="blk pk"><label><input type="checkbox" id="addon"'+(addon?' checked':'')+'><div><b>'+esc(S.h)+'</b><span>'+esc(S.d)+'</span><em class="pk-pr"><s>'+money(sep)+'</s> '+money(tot)+' '+L.cur+'</em></div></label><a class="pk-set" href="https://t.me/lenta_print" data-ext>'+esc(S.sep)+'</a></div>'}
+function price(b){const L=t(),x=tierOf(b);return x?money(bprice(b))+" "+L.cur:""}
 
 function chrome(){const L=t();document.documentElement.lang=lang;
 $("t-title").textContent=L.title;window.adTxt&&adTxt();$("t-sub").textContent=L.sub;$("t-go").textContent=L.go;["kb1","kb2","kb3","klead","kname","kcat","kmood","kmood2","ktag","ktag2"].forEach(k=>{const e=$("t-"+k);if(e)e.textContent=L[k]});$("kf-h").textContent=L.kh;$("t-kback").textContent=L.back;$("kf-name").placeholder=L.kph;kdraw();kcta();kgridDraw();$("t-h2").textContent=L.h2;$("q").placeholder=L.ph;$("t-search-l").textContent=L.search;$("t-foot").textContent=L.foot;$("t-back").textContent=L.back;document.title=L.title;
@@ -489,7 +495,7 @@ $("detail").innerHTML=pv(b,true)+
 (pal.length?'<div class="blk"><h3>'+esc(L.colors)+'</h3><div class="dots">'+pal.map(c=>'<span style="background:'+c+'"></span>').join("")+'</div></div>':'')+
 (mock?'<div class="blk"><h3>'+esc(L.onprod)+'</h3><img class="mock" src="'+esc(mock)+'" alt="" loading="lazy"></div>':'')+
 '<div class="blk"><h3>'+esc(L.incl)+'</h3><ul class="incl">'+(x&&Array.isArray(x['incl_'+lang])?x['incl_'+lang].map(i=>'<li>'+esc(i)+'</li>').join(''):'')+'</ul>'+(others.length?'<div class="up"><span>'+esc(L.upTxt)+'</span>'+others.map(o=>'<button data-up="'+esc(o.id)+'">'+esc(o[lang][0])+'</button>').join('')+'</div>':'')+'</div>'+
-(data.addon?'<div class="blk pk"><label><input type="checkbox" id="addon"'+(addon?' checked':'')+'><div><b>'+esc(data.addon[lang][0])+'</b><span>'+esc(data.addon[lang][1])+'</span></div></label></div>':'')+
+setBlk()+
 '<p class="note">'+esc(L.note)+'</p>';
 cta()}
 
@@ -526,7 +532,7 @@ setTheme(document.documentElement.dataset.theme==="dark"?"dark":"light");
 function fopen(){hap();$("fsheet").setAttribute("data-open","")}function fclose(){$("fsheet").removeAttribute("data-open")}
 $("fopen").addEventListener("click",fopen);$("fclose").addEventListener("click",fclose);$("fgo").addEventListener("click",()=>{fclose();window.scrollTo({top:0,behavior:"smooth"})});
 $("freset").addEventListener("click",()=>{tier="all";mkt="all";chrome();grid()});
-$("detail").addEventListener("change",e=>{if(e.target.id==="addon")addon=e.target.checked});
+$("detail").addEventListener("change",e=>{if(e.target.id==="addon"){addon=e.target.checked;hap();cta()}});$("detail").addEventListener("click",e=>{const a=e.target.closest("[data-ext]");if(a){e.preventDefault();openExt(a.href)}});
 $("detail").addEventListener("click",e=>{const dc=e.target.closest("[data-dc]");if(dc&&cur){const on=!favs.includes(cur.id);favs=on?favs.concat(cur.id):favs.filter(x=>x!==cur.id);saveCart();if(on)say(t().cAdd);dc.setAttribute("aria-pressed",on);dc.innerHTML=addLbl(on,1);hap();grid();return}if(e.target.closest("[data-rn]")){if(cur)rnopen(cur);return}const u=e.target.closest("[data-up]");if(!u)return;tier=u.dataset.up;closeBrand();chrome();grid();window.scrollTo(0,0)});
 $("mk").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;mkt=b.dataset.m;chrome();grid()});
 $("tiers").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;tier=b.dataset.t;hap();chrome();grid()});
