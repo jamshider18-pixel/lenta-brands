@@ -305,6 +305,72 @@ main{padding:26px 18px 48px}
 .ps-btn.pri{background:var(--brand);border-color:var(--brand);color:#fff}
 .ps-wait{display:flex;align-items:center;gap:10px;padding:18px 4px;font-size:15px;color:var(--ink)}
 .kspin{width:18px;height:18px;border-radius:50%;border:2.5px solid var(--line);border-top-color:var(--brand);animation:kspin .8s linear infinite}@keyframes kspin{to{transform:rotate(360deg)}}
+
+/* night update */
+.x-wrap{margin:26px 18px 0}.x-sets{margin-top:34px}.x-sets .sec-h{flex-direction:column;align-items:flex-start;gap:2px}.x-wrap .sec-h h2,.x-how h2,.x-faq h2{margin:0;font:600 18px/1.2 Unb,Manrope,sans-serif}
+.x-row{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -18px;padding:2px 18px 6px;scrollbar-width:none}.x-row::-webkit-scrollbar{display:none}
+.x-mini{flex:none;width:132px;scroll-snap-align:start;border:0;background:none;padding:0;text-align:left;cursor:pointer;color:var(--ink);font:inherit}
+.x-mini>div:first-child{border-radius:14px}.x-mini b{display:block;margin-top:7px;font-size:13.5px}.x-mini span{font-size:12px;color:var(--mist)}
+.x-how{margin:26px 18px 0;padding:18px;border-radius:18px;background:var(--soft)}
+.x-how ol{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:12px}
+.x-how li{display:flex;gap:12px;align-items:flex-start}.x-how li i{flex:none;width:28px;height:28px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font:700 13px Manrope,sans-serif;font-style:normal}
+.x-how li b{display:block;font-size:14.5px}.x-how li span{font-size:13px;color:var(--mist)}
+.x-set{flex:none;width:210px;scroll-snap-align:start;border-radius:18px;overflow:hidden;background:var(--card);box-shadow:inset 0 0 0 1px var(--line);display:flex;flex-direction:column}
+.x-set img,.x-set-v{width:100%;aspect-ratio:1.6;object-fit:cover;display:block}
+.x-set-v{display:grid;place-items:center;font:600 20px Unb,Manrope,sans-serif;color:#17171B;background-image:repeating-linear-gradient(135deg,rgba(255,255,255,.35) 0 10px,transparent 10px 20px)}
+.x-set-b{padding:12px 14px 14px;display:flex;flex-direction:column;gap:6px;flex:1}.x-set-b b{font-size:15px}
+.x-set-b ul{margin:0;padding:0 0 0 16px;font-size:12.5px;color:var(--mist);flex:1}
+.x-set-p{font-weight:800;font-size:15px}.x-set-p.soon{font-weight:700;font-size:12px;color:var(--gold);letter-spacing:.02em}
+.x-set button{min-height:38px;border-radius:12px;border:0;background:var(--ink);color:var(--bg);font:700 13px Manrope,sans-serif;cursor:pointer}
+.x-set button.ghost{background:none;box-shadow:inset 0 0 0 1.5px var(--line);color:var(--ink)}
+.x-day{width:100%;display:flex;gap:14px;align-items:center;border:0;padding:12px;border-radius:18px;background:var(--card);box-shadow:inset 0 0 0 1px var(--line);text-align:left;color:var(--ink);font:inherit;cursor:pointer}
+.x-day-i{flex:none;width:96px}.x-day-i>div{border-radius:12px}.x-day-t{display:flex;flex-direction:column;gap:2px}
+.x-day-t i{font-style:normal;font:700 11px Manrope,sans-serif;color:var(--brand);letter-spacing:.04em}.x-day-t b{font:600 17px Unb,Manrope,sans-serif}
+.x-day-t span{font-size:12.5px;color:var(--mist)}.x-day-t em{font-style:normal;font-weight:800;font-size:14px;margin-top:4px}.x-day-t u{text-decoration:none;font-size:12.5px;color:var(--brand);font-weight:700}
+.x-tool{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin:-6px 0 16px}
+.x-seg{display:flex;gap:6px;flex-wrap:wrap}.x-seg button{min-height:32px;padding:0 12px;border-radius:16px;border:0;background:var(--soft);color:var(--ink);font:600 12.5px Manrope,sans-serif;cursor:pointer}
+.x-seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.x-seg2{margin:4px 0 6px;gap:8px}.x-seg2 button{min-height:44px;padding:0 16px;border-radius:22px;background:var(--card);box-shadow:inset 0 0 0 1.5px var(--line);font-size:14px}.x-seg2 button[aria-pressed=true]{box-shadow:none}.x-hide{font-size:12.5px;color:var(--mist);display:flex;align-items:center;gap:6px;cursor:pointer}.x-hide input{accent-color:var(--brand)}
+.tagw .nb{position:absolute;z-index:2;top:10px;right:10px;padding:3px 8px;border-radius:10px;background:var(--brand);color:#fff;font:700 11px Manrope,sans-serif;pointer-events:none}
+#chips sup{font-size:10px;margin-left:3px;opacity:.55;vertical-align:super}
+.x-mock{display:grid;gap:14px}
+.x-rib{position:relative;height:74px;border-radius:4px;overflow:hidden;background:var(--rb);box-shadow:inset 0 0 0 1px rgba(0,0,0,.06),0 6px 14px rgba(0,0,0,.08)}
+.x-rib::after{content:"";position:absolute;inset:0;z-index:2;background:linear-gradient(105deg,transparent 30%,rgba(255,255,255,.55) 45%,transparent 60%);animation:xsheen 4.5s ease-in-out infinite}
+@keyframes xsheen{0%,40%{transform:translateX(-100%)}80%,100%{transform:translateX(100%)}}
+.x-rib-s{display:flex;gap:18px;align-items:center;height:100%;padding:0 12px;animation:xrib 18s linear infinite;width:max-content}
+.x-rib-s span{flex:none;width:96px;height:74px;overflow:hidden;display:block}.x-rib-s img{width:100%;height:100%;object-fit:cover;transform:scale(1.55)}
+.x-rib::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(255,255,255,.28),rgba(0,0,0,.06) 46%,rgba(255,255,255,.18) 54%,rgba(0,0,0,.1));box-shadow:inset 0 2px 0 rgba(0,0,0,.08),inset 0 -2px 0 rgba(0,0,0,.08)}
+@keyframes xrib{to{transform:translateX(-50%)}}
+.x-tag{position:relative;width:150px;aspect-ratio:.62;border-radius:10px 10px 8px 8px;background:var(--rb);overflow:hidden;box-shadow:0 10px 24px rgba(0,0,0,.14),inset 0 0 0 1px rgba(0,0,0,.05);margin:0 auto;display:grid;place-items:center;transform:rotate(-4deg)}
+.x-tag i{position:absolute;top:12px;left:50%;width:12px;height:12px;margin-left:-6px;border-radius:50%;box-shadow:inset 0 0 0 2px #CFC7BB;background:var(--bg)}
+.x-tag span{width:150px;height:150px;overflow:hidden;display:block}.x-tag img{width:100%;height:100%;object-fit:cover;transform:scale(1.25)}
+.x-tag i{z-index:1}
+.x-act{display:flex;gap:10px;margin-top:22px}.x-act button{flex:1;min-height:42px;border-radius:14px;border:0;background:var(--soft);color:var(--ink);font:700 13.5px Manrope,sans-serif;cursor:pointer}
+.x-ideas{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0 2px}.x-ideas span{font-size:12px;color:var(--mist)}
+.x-ideas button{min-height:30px;padding:0 11px;border-radius:15px;border:1.5px dashed var(--line);background:none;color:var(--ink);font:600 12.5px Manrope,sans-serif;cursor:pointer}
+.x-foot{margin:30px 18px calc(110px + env(safe-area-inset-bottom,0px))}
+.x-faq details{border-top:1px solid var(--line);padding:12px 2px}.x-faq details:last-child{border-bottom:1px solid var(--line)}
+.x-faq summary{cursor:pointer;font-weight:700;font-size:14px;list-style:none;display:flex;justify-content:space-between;gap:10px}.x-faq summary::after{content:"+";color:var(--mist);font-weight:600}
+.x-faq details[open] summary::after{content:"–"}.x-faq summary::-webkit-details-marker{display:none}.x-faq p{margin:8px 0 0;font-size:13.5px;color:var(--mist)}
+.x-faq h2{margin-bottom:12px}
+.x-trust{margin-top:22px;padding:16px;border-radius:18px;background:var(--ink);color:var(--bg)}.x-trust b{display:block;font-size:14px;line-height:1.4}
+.x-trust div{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}.x-trust button,.x-trust a{min-height:36px;padding:0 14px;border-radius:12px;border:0;background:rgba(255,255,255,.14);color:inherit;font:700 13px Manrope,sans-serif;display:inline-flex;align-items:center;text-decoration:none;cursor:pointer}
+.x-dot{width:38px;height:38px;border-radius:10px;border:0;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08);cursor:pointer;padding:0}.x-hint{margin:8px 0 0;font-size:12px;color:var(--mist)}
+.x-tiers{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:8px}.x-tiers button{border:0;border-radius:14px;padding:10px;background:var(--soft);color:var(--ink);text-align:left;display:flex;flex-direction:column;gap:2px;cursor:pointer;font:inherit}
+.x-tiers button.on{box-shadow:inset 0 0 0 2px var(--brand);background:var(--brand-soft)}.x-tiers b{font-size:13.5px}.x-tiers span{font-weight:800;font-size:13px}.x-tiers small{font-size:11px;color:var(--mist);line-height:1.3}
+.x-cnt{display:block;text-align:right;font-size:11px;color:var(--mist);margin-top:4px}
+.search{position:relative}.x-qclr{position:absolute;right:10px;top:50%;transform:translateY(-50%);width:28px;height:28px;border-radius:50%;border:0;background:var(--line);color:var(--ink);font:700 16px/1 Manrope,sans-serif;cursor:pointer}
+.card img{animation:xfade .45s ease both}@keyframes xfade{from{opacity:0}to{opacity:1}}
+.x-sold{margin:22px 0 0;padding:12px 14px;border-radius:14px;background:var(--brand-soft);color:var(--ink);font-size:13.5px}
+.x-ver{text-align:center;font-size:11px;color:var(--mist);margin-top:18px}
+.x-top{position:fixed;right:16px;bottom:calc(84px + env(safe-area-inset-bottom,0px));z-index:11;width:44px;height:44px;border-radius:50%;border:0;background:var(--card);color:var(--ink);box-shadow:0 6px 18px rgba(0,0,0,.18),inset 0 0 0 1px var(--line);font:700 18px Manrope,sans-serif;cursor:pointer}
+.x-up{margin-top:8px}.x-cd{color:var(--brand)!important;font-weight:700}
+.ad-s.k{background:radial-gradient(120% 140% at 85% 20%,#B8234F 0%,#5A1230 45%,#1C0F18 100%)}.ad-s.k::before{opacity:.35}
+.ad-logos{position:absolute;right:-10px;top:50%;transform:translateY(-50%) rotate(-8deg);display:grid;grid-template-columns:repeat(2,78px);gap:8px;opacity:.9}
+.ad-logos img{width:78px;height:78px;border-radius:12px;object-fit:cover;box-shadow:0 8px 20px rgba(0,0,0,.35)}
+.ad-s.on .ad-logos{animation:adfloat 5.4s ease-in-out forwards}@keyframes adfloat{from{transform:translateY(-46%) rotate(-8deg)}to{transform:translateY(-54%) rotate(-5deg)}}
+:focus-visible{outline:2.5px solid var(--brand);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){.x-rib-s,.x-rib::after{animation:none!important}}
 .ps-can{background:none!important;border:0!important;color:var(--mist)!important;text-decoration:underline;font-weight:600}
 #paychip{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:12;border:0;border-radius:22px;min-height:44px;padding:0 18px;background:var(--ink);color:var(--bg);font:700 14px Manrope,sans-serif;box-shadow:0 6px 20px rgba(0,0,0,.25)}#paychip[hidden]{display:none}
 </style>
@@ -323,15 +389,23 @@ main{padding:26px 18px 48px}
 <section class="ad" id="ad" role="link" aria-label="Lenta Print — Instagram" tabindex="0">
   <div class="ad-bars" id="adbars"></div><span class="ad-ig">@lenta_print.uz</span>
   <div class="ad-s" data-i="0"><img src="lp-redrose.webp" alt="" loading="eager"><div class="ad-t"><h2 class="ad-h" data-t="a1h"></h2><p class="ad-p" data-t="a1p"></p><span class="ad-c" data-t="adGo"></span></div></div>
-  <div class="ad-s" data-i="1"><img src="lp-sevara.webp" alt="" loading="eager"><div class="ad-t"><h2 class="ad-h">Set Tikuvchi 2</h2><p class="ad-p" data-t="a2p"></p><span class="ad-c ad-pr" data-t="a2c"></span></div></div>
-  <div class="ad-s" data-i="2"><img src="lp-birja.webp" alt="" loading="eager"><div class="ad-t"><h2 class="ad-h" data-t="a3h"></h2><p class="ad-p" data-t="a3p"></p><span class="ad-c" data-t="adGo"></span></div></div>
+  <div class="ad-s" data-i="1" data-act="mgr"><img src="lp-sevara.webp" alt="" loading="eager"><div class="ad-t"><h2 class="ad-h">Set Tikuvchi 2</h2><p class="ad-p" data-t="a2p"></p><span class="ad-c ad-pr" data-t="a2c"></span><span class="ad-c" data-t="a2go"></span></div></div>
+  <div class="ad-s" data-i="2" data-act="ig"><img src="lp-birja.webp" alt="" loading="eager"><div class="ad-t"><h2 class="ad-h" data-t="a3h"></h2><p class="ad-p" data-t="a3p"></p><span class="ad-c" data-t="adGo"></span></div></div>
+  <div class="ad-s k" data-i="3" data-act="k"><div class="ad-logos" id="ad-logos"></div><div class="ad-t"><h2 class="ad-h" data-t="a4h"></h2><p class="ad-p" data-t="a4p"></p><span class="ad-c" data-t="a4c"></span></div></div>
 </section>
 <button class="kbanner" id="kopen"><div><b id="t-kb1">Mos brend topmadingizmi?</b><span id="t-kb2">O'z nomingiz bilan logotip — 1 daqiqada 4 ta variant</span></div><i id="t-kb3">Yaratish</i></button>
+<section id="x-rec" class="x-wrap" hidden></section>
+<section id="x-day" class="x-wrap" hidden></section>
 <main>
   <div class="sec-h"><h2 id="t-h2">Barcha brendlar</h2><p class="count" id="count"></p></div>
+  <div id="x-tool" class="x-tool"></div>
   <div class="grid intro" id="grid"><div class="skel"></div><div class="skel"></div><div class="skel"></div><div class="skel"></div></div>
   <p class="foot" id="t-foot"></p>
 </main>
+<section id="x-sets" class="x-wrap x-sets"></section>
+<section id="x-how" class="x-how"></section>
+<section id="x-foot" class="x-foot"></section>
+<button id="x-top" class="x-top" hidden>↑</button>
 <div id="sheet" role="dialog" aria-modal="true" aria-labelledby="d-name">
   <div class="sh-bar"><button id="back">‹ <span id="t-back">Orqaga</span></button></div>
   <div class="sh-in" id="detail"></div>
@@ -346,6 +420,7 @@ main{padding:26px 18px 48px}
     <div class="kbase" id="kbase"></div>
     <label class="kf-l" for="kf-name" id="t-kname">Brend nomi</label>
     <input type="text" id="kf-name" maxlength="20" autocomplete="off" enterkeyhint="done">
+    <div class="x-ideas rnhide" id="x-ideas"></div>
     <span class="kf-l rnhide" id="t-kcat">Soha</span>
     <div class="kf-chips rnhide" id="kf-cat"></div>
     <span class="kf-l rnhide"><span id="t-kmood">Kayfiyat</span> <small id="t-kmood2"></small></span>
@@ -382,6 +457,7 @@ main{padding:26px 18px 48px}
   <div class="grab"></div><h3 id="t-fh" style="margin-top:0;font:600 17px Unb,Manrope,sans-serif;color:var(--ink)">Filtr</h3>
   <h3 id="t-ftier">Daraja</h3><div class="seg" id="tiers" role="group"></div>
   <h3 id="t-fmk">Bozor</h3><div class="seg" id="mk" role="group"></div>
+  <h3 id="t-fprice">Narx</h3><div class="x-seg x-seg2" id="x-price"></div>
   <button class="fs-go" id="fgo">Ko'rsatish</button><button class="fs-reset" id="freset">Tozalash</button>
 </div></div>
 
@@ -462,7 +538,7 @@ const SETP=285000,SETD=20000;
 const SETT={uz:{h:"Brend + Set Tikuvchi 2",d:"10 m lenta · 100 birka · 5 list stiker · 100 ip — logotipingiz bilan",sep:"Faqat set kerakmi? Menejerga yozing ›"},ru:{h:"Бренд + Set Tikuvchi 2",d:"10 м ленты · 100 бирок · 5 листов стикеров · 100 ниток — с вашим логотипом",sep:"Нужен только сет? Напишите менеджеру ›"}};
 function bprice(b){const x=tierOf(b);return x?x.price+(addon&&b===cur?SETP-SETD:0):0}
 function setBlk(){const x=tierOf(cur);if(!x||cur.status!=="available")return"";const L=t(),S=SETT[lang==="ru"?"ru":"uz"],sep=x.price+SETP,tot=x.price+SETP-SETD;
-return'<div class="blk pk"><label><input type="checkbox" id="addon"'+(addon?' checked':'')+'><div><b>'+esc(S.h)+'</b><span>'+esc(S.d)+'</span><em class="pk-pr"><s>'+money(sep)+'</s> '+money(tot)+' '+L.cur+'</em></div></label><a class="pk-set" href="https://t.me/lenta_print" data-ext>'+esc(S.sep)+'</a></div>'}
+return'<div class="blk pk"><label><input type="checkbox" id="addon"'+(addon?' checked':'')+'><div><b>'+esc(S.h)+'</b><span>'+esc(S.d)+'</span><em class="pk-pr"><s>'+money(sep)+'</s> '+money(tot)+' '+L.cur+'</em></div></label><a class="pk-set" href="https://t.me/jamshiderkinov18" data-ext>'+esc(S.sep)+'</a></div>'}
 function price(b){const L=t(),x=tierOf(b);return x?money(bprice(b))+" "+L.cur:""}
 
 function chrome(){const L=t();document.documentElement.lang=lang;
@@ -473,30 +549,30 @@ const tl=[["all",L.tierAll]].concat(data.tiers.filter(x=>x.id!=="custom").map(x=
 $("tiers").innerHTML=tl.map(([k,v])=>'<button data-t="'+esc(k)+'" aria-pressed="'+(k===tier)+'">'+esc(v)+'</button>').join("");
 $("tiers").style.setProperty("--n",tl.length);$("tiers").style.setProperty("--i",Math.max(0,tl.findIndex(x=>x[0]===tier)));
 $("mk").innerHTML=Object.keys(L.mk).map(k=>'<button data-m="'+k+'" aria-pressed="'+(k===mkt)+'">'+esc(L.mk[k])+'</button>').join("");
-$("chips").innerHTML=Object.keys(L.cats).map(k=>'<button data-c="'+k+'" aria-pressed="'+(k===cat)+'">'+esc(L.cats[k])+'</button>').join("")}
+$("chips").innerHTML=Object.keys(L.cats).map(k=>{const n=k==="all"?data.brands.filter(b=>b.status==="available").length:data.brands.filter(b=>b.cat===k&&b.status==="available").length;return (k==="all"||n)?'<button data-c="'+k+'" aria-pressed="'+(k===cat)+'">'+esc(L.cats[k])+(n?'<sup>'+n+'</sup>':'')+'</button>':''}).join("")}
 
 let introDone=false;let favs=[];try{favs=JSON.parse(localStorage.getItem('lb-fav')||'[]')}catch(e){}
 const HEART='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.3-9.2C1.4 8 3.5 4.5 7 4.5c2 0 3.4 1.1 5 2.9 1.6-1.8 3-2.9 5-2.9 3.5 0 5.6 3.5 4.3 6.8-1.8 4.6-9.3 9.2-9.3 9.2Z"/></svg>';
 function grid(){const L=t(),s=q.trim().toLowerCase();
-const list=data.brands.filter(b=>(cat==="all"||b.cat===cat)&&(tier==="all"||b.tier===tier)&&(mkt==="all"||b.market===mkt)&&(!s||(b.name+" "+b.uz[0]+" "+b.ru[0]).toLowerCase().includes(s)));
-list.sort((a,b)=>(a.status==="sold")-(b.status==="sold")||a.no-b.no);
+const list=xfilter(data.brands).filter(b=>(cat==="all"||b.cat===cat)&&(tier==="all"||b.tier===tier)&&(mkt==="all"||b.market===mkt)&&(!s||(b.name+" "+b.uz[0]+" "+b.ru[0]+" "+(t().cats[b.cat]||"")+" "+((tierOf(b)||{})[lang]||[""])[0]).toLowerCase().includes(s)));
+list.sort(xsortf);
 $("count").textContent=data.brands.length?L.cnt(list.length):"";
 const g=$("grid");
-g.innerHTML=list.length?list.map((b,i)=>{const av=b.status==="available";return '<div class="tagw" style="--d:'+(Math.min(i,10)*0.05).toFixed(2)+'s"><button class="fav" data-fav="'+esc(b.id)+'" aria-pressed="'+favs.includes(b.id)+'" aria-label="♥">'+HEART+'</button><div class="card" role="button" tabindex="0" data-id="'+esc(b.id)+'" data-st="'+esc(b.status)+'">'+pv(b,false)+'<div class="meta"><b>'+esc(b.name)+'</b><span>'+esc(b[lang][0])+'</span>'+(av?'<div class="pr">'+esc(price(b))+'</div>':'<div class="pr off">'+esc(L.st[b.status]||"")+'</div>')+'</div></div><button class="addc" type="button" data-fav="'+esc(b.id)+'" aria-pressed="'+favs.includes(b.id)+'">'+addLbl(favs.includes(b.id))+'</button></div>'}).join(""):'<p class="empty">'+esc(L.empty)+'<br><br><button class="addb" style="display:inline-flex;padding:0 16px" data-kopen>'+esc(L.kb3)+'</button></p>';
+g.innerHTML=list.length?list.map((b,i)=>{const av=b.status==="available";return '<div class="tagw" style="--d:'+(Math.min(i,10)*0.05).toFixed(2)+'s">'+(isNew(b)?'<span class="nb">'+esc(XL().nb)+'</span>':'')+'<button class="fav" data-fav="'+esc(b.id)+'" aria-pressed="'+favs.includes(b.id)+'" aria-label="♥">'+HEART+'</button><div class="card" role="button" tabindex="0" data-id="'+esc(b.id)+'" data-st="'+esc(b.status)+'">'+pv(b,false)+'<div class="meta"><b>'+esc(b.name)+'</b><span>'+esc(b[lang][0])+'</span>'+(av?'<div class="pr">'+esc(price(b))+'</div>':'<div class="pr off">'+esc(L.st[b.status]||"")+'</div>')+'</div></div><button class="addc" type="button" data-fav="'+esc(b.id)+'" aria-pressed="'+favs.includes(b.id)+'">'+addLbl(favs.includes(b.id))+'</button></div>'}).join(""):'<p class="empty">'+esc(L.empty)+'<br><br>'+(s.length>1&&s.length<=20?'<button class="addb" style="display:inline-flex;padding:0 16px" data-xmk="'+esc(q.trim())+'">'+esc(XL().mkName(q.trim()))+'</button>':'<button class="addb" style="display:inline-flex;padding:0 16px" data-kopen>'+esc(L.kb3)+'</button>')+'</p>';
 if(!introDone&&list.length){introDone=true;setTimeout(()=>g.classList.remove("intro"),1700)}else g.classList.remove("intro")}
 
 function detail(){const b=cur,L=t();if(!b)return;const x=tierOf(b),others=data.tiers.filter(o=>o.id!==b.tier);
 const pal=Array.isArray(b.palette)?b.palette.map(col):[];const mock=b.mock&&okImg(b.mock)?b.mock:"";
 $("detail").innerHTML=pv(b,true)+
 (b.status==="available"?'<button class="dcart" type="button" data-dc aria-pressed="'+favs.includes(b.id)+'">'+addLbl(favs.includes(b.id),1)+'</button>':'')+'<div class="d-price"><b>'+esc(price(b))+'</b>'+(b.status==="available"?'<span>'+esc(L.sun)+'</span>':'')+'</div>'+
-'<div class="d-head"><h2 id="d-name">'+esc(b.name)+' — '+esc(b[lang][0])+'</h2><p class="slog">'+esc(b[lang][1])+'</p><div class="pills"><span>'+esc(x?x[lang][0]:'')+'</span><span>'+esc(L.mk[b.market]||"")+'</span></div></div>'+
+'<div class="d-head"><h2 id="d-name">'+esc(b.name)+' — '+esc(b[lang][0])+'</h2><p class="slog">'+esc(b[lang][1])+'</p><div class="pills"><span>'+esc(x?x[lang][0]:'')+'</span><span>'+esc(L.mk[b.market]||"")+'</span>'+(b.no?'<span>№ '+esc(String(b.no))+'</span>':'')+'</div></div>'+
 (b.status==="available"?'<button class="rnb" type="button" data-rn><i>✎</i><div><b>'+esc(L.rnb)+' — '+esc(money(rnPrice(b)))+' '+esc(L.cur)+'</b><span>'+esc(RN_MANUAL.includes(b.id)?L.rnbm:L.rnb2)+'</span></div></button>':'')+
 '<div class="perk"><div><b>'+esc(L.perk1[0])+'</b>'+esc(L.perk1[1])+'</div><div><b>'+esc(L.perk2[0])+'</b>'+esc(L.perk2[1])+'</div></div>'+
 '<div class="blk"><h3>'+esc(L.idea)+'</h3><p>'+esc(b[lang][2])+'</p></div>'+
-(pal.length?'<div class="blk"><h3>'+esc(L.colors)+'</h3><div class="dots">'+pal.map(c=>'<span style="background:'+c+'"></span>').join("")+'</div></div>':'')+
+(pal.length?'<div class="blk"><h3>'+esc(L.colors)+'</h3><div class="dots">'+pal.map(c=>'<button type="button" class="x-dot" data-hex="'+c+'" style="background:'+c+'" aria-label="'+c+'"></button>').join("")+'</div><p class="x-hint">'+esc(XL().hexHint)+'</p></div>':'')+
 (mock?'<div class="blk"><h3>'+esc(L.onprod)+'</h3><img class="mock" src="'+esc(mock)+'" alt="" loading="lazy"></div>':'')+
 '<div class="blk"><h3>'+esc(L.incl)+'</h3><ul class="incl">'+(x&&Array.isArray(x['incl_'+lang])?x['incl_'+lang].map(i=>'<li>'+esc(i)+'</li>').join(''):'')+'</ul>'+(others.length?'<div class="up"><span>'+esc(L.upTxt)+'</span>'+others.map(o=>'<button data-up="'+esc(o.id)+'">'+esc(o[lang][0])+'</button>').join('')+'</div>':'')+'</div>'+
-setBlk()+
+detailX()+setBlk()+
 '<p class="note">'+esc(L.note)+'</p>';
 cta()}
 
@@ -505,7 +581,7 @@ if(b.status!=="available"){btn.disabled=true;btn.textContent=L.unavail;return}
 btn.disabled=false;btn.textContent=L.buy+" — "+price(b)}
 
 function hap(k){try{tg&&tg.HapticFeedback&&tg.HapticFeedback.selectionChanged()}catch(e){}}
-function openBrand(id){hap();cur=data.brands.find(b=>b.id===id)||null;if(!cur)return;track("view",id);addon=false;detail();$("sheet").setAttribute("data-open","");$("sheet").scrollTop=0;document.body.style.overflow="hidden";
+function openBrand(id){hap();cur=data.brands.find(b=>b.id===id)||null;if(!cur)return;track("view",id);recAdd(id);addon=false;detail();$("sheet").setAttribute("data-open","");$("sheet").scrollTop=0;document.body.style.overflow="hidden";
 if(tg&&tg.BackButton&&inTg){try{tg.BackButton.show()}catch(e){}}
 try{history.replaceState(null,"","#"+cur.id)}catch(e){}}
 function closeBrand(){cur=null;$("sheet").removeAttribute("data-open");document.body.style.overflow="";if(tg&&tg.BackButton&&inTg){try{tg.BackButton.hide()}catch(e){}}try{history.replaceState(null,"",location.pathname+location.search)}catch(e){}}
@@ -519,7 +595,7 @@ if(inTg&&typeof tg.openTelegramLink==="function"){try{tg.openTelegramLink(url);i
 try{window.open(url,"_blank")}catch(e){}
 say(L.outside2+" @"+BOT)}
 
-function rerender(){chrome();grid();if(cur)detail()}
+function rerender(){chrome();grid();xrender();if(cur)detail()}
 
 $("l-uz").addEventListener("click",()=>{lang="uz";try{localStorage.setItem("lb-lang",lang)}catch(e){}rerender()});
 $("l-ru").addEventListener("click",()=>{lang="ru";try{localStorage.setItem("lb-lang",lang)}catch(e){}rerender()});
@@ -545,7 +621,7 @@ if(tg&&tg.BackButton){try{tg.BackButton.onClick(()=>{if($("kform").hasAttribute(
 const MOODVIS={nafis:["#F6E7EE","#9B4D6B","✿"],qatiy:["#EDEFF2","#1F2026","▲"],yorqin:["#FF8A3D","#FFF6E5","★"],premium:["#1F1A14","#D7B36A","◆"],milliy:["#F4E7CF","#7A1F1F","❖"],sport:["#0B1F3A","#C6F432","⚡"]};
 const STOPN=["nike","adidas","puma","zara","gucci","chanel","dior","prada","uzum","korzinka","artel","apple","samsung","lacoste","mango","bershka","click","payme","evos"];
 let kcat="women",kmoods=["nafis"];
-function kdraw(){const L=t();if(!$("kf-cat"))return;
+function kdraw(){const L=t();if(!$("kf-cat"))return;try{ideasDraw()}catch(e){}
 $("kf-cat").innerHTML=Object.keys(L.cats2).map(k=>'<button type="button" data-k="'+k+'" aria-pressed="'+(k===kcat)+'">'+esc(L.cats2[k])+'</button>').join("");
 $("kf-mood").innerHTML=Object.keys(L.moods).map(k=>{const v=MOODVIS[k];return '<button type="button" data-m="'+k+'" aria-pressed="'+kmoods.includes(k)+'"><i style="background:'+v[0]+';color:'+v[1]+'">'+v[2]+'</i>'+esc(L.moods[k])+'</button>'}).join("");
 const pr=kprice();$("kf-price").innerHTML=pr?esc(L.kprice)+': <b>'+esc(pr)+'</b><br><span style="color:var(--mist)">'+esc(L.kprice2)+'</span>':esc(L.kprice2);kmode()}
@@ -665,8 +741,8 @@ ppoll()}
 async function ppoll(){clearTimeout(payT);if(!PAY||!$("psheet").hasAttribute("data-open"))return;
 try{const s=await rpc("app_order_get",{p_id:PAY.id});if(s){const ch=JSON.stringify(s)!==JSON.stringify(PAY.st);PAY.st=s;if(ch){if(s.status==="paid"){PAY.done=true;paySave(PAY);hap()}pdraw()}}}catch(e){}
 const st=PAY.st.status;payT=setTimeout(ppoll,st==="new"?1200:st==="paid"||st==="error"?60000:4000)}
-function popen(){$("psheet").setAttribute("data-open","");document.body.style.overflow="hidden";pdraw();payChip();ppoll()}
-function pclose(){$("psheet").removeAttribute("data-open");clearTimeout(payT);if(!cur&&!$("csheet").hasAttribute("data-open"))document.body.style.overflow="";PAY=null;payChip()}
+function popen(){try{inTg&&tg.enableClosingConfirmation&&tg.enableClosingConfirmation()}catch(e){}$("psheet").setAttribute("data-open","");document.body.style.overflow="hidden";pdraw();payChip();ppoll()}
+function pclose(){try{inTg&&tg.disableClosingConfirmation&&tg.disableClosingConfirmation()}catch(e){}$("psheet").removeAttribute("data-open");clearTimeout(payT);if(!cur&&!$("csheet").hasAttribute("data-open"))document.body.style.overflow="";PAY=null;payChip()}
 function copyTxt(s,btn){const L=t();const ok=()=>{if(btn){const o=btn.textContent;btn.textContent=L.pCopied;setTimeout(()=>btn.textContent=o,1600)}hap()};
 try{navigator.clipboard.writeText(s).then(ok,()=>{prompt("",s)})}catch(e){prompt("",s)}}
 function openExt(u){if(inTg&&typeof tg.openLink==="function"){try{tg.openLink(u);return}catch(e){}}window.open(u,"_blank")}
@@ -676,7 +752,7 @@ const mgr='<button class="ps-btn" data-mgr>'+esc(L.pMgr)+'</button>';
 let h="";const os=s.ostatus;
 if(s.status==="new")h='<p class="ps-wait"><span class="kspin"></span>'+esc(L.pMaking)+'</p>';
 else if(s.status==="error"){h='<p class="ps-warn">'+esc(s.err==="sold"?L.pSold:s.err==="limit"?L.pLimit:L.pErr)+'</p>'+mgr;if(!p.done){p.done=true;paySave(p)}}
-else if(s.status==="paid"){const f=s.files||{};h='<h4 class="ps-ok">'+esc(L.pPaid)+'</h4><p class="ps-note">'+esc(L.pPaid2)+'</p>'+(f.pdf?'<button class="ps-btn pri" data-dl="'+esc(f.pdf)+'">'+esc(L.pBook)+'</button>':'')+(f.zip?'<button class="ps-btn" data-dl="'+esc(f.zip)+'">'+esc(L.pZip)+'</button>':'')}
+else if(s.status==="paid"){const f=s.files||{};h='<h4 class="ps-ok">'+esc(L.pPaid)+'</h4><p class="ps-note">'+esc(L.pPaid2)+'</p>'+(f.pdf?'<button class="ps-btn pri" data-dl="'+esc(f.pdf)+'">'+esc(L.pBook)+'</button>':'')+(f.zip?'<button class="ps-btn" data-dl="'+esc(f.zip)+'">'+esc(L.pZip)+'</button>':'')+'<button class="ps-btn x-up" data-xpaid>🎀 '+esc(XL().paidUp)+'</button>'}
 else if(s.status==="cancel"||s.status==="cancelled"){h='<p class="ps-note">'+esc(L.pCaned)+'</p>';if(!p.done){p.done=true;paySave(p)}}
 else if(os==="expired"||os==="cancelled"){h='<p class="ps-warn">'+esc(L.pExp)+'</p>'+mgr;if(!p.done){p.done=true;paySave(p)}}
 else if(s.status==="receipt"||s.status==="checking")h='<h4 class="ps-ok">'+esc(L.pChk)+'</h4><p class="ps-note">'+esc(L.pChk2)+'</p>'+mgr;
@@ -688,7 +764,7 @@ h=(s.status==="badrcpt"?'<p class="ps-warn">'+esc(L.pBad)+'</p>':'')+
 '<div class="ps-apps"><button data-app="click">🔵 Click</button><button data-app="payme">🟢 Payme</button></div>'+
 '<h4>'+esc(L.p2)+'</h4><p class="ps-note">'+esc(L.p2b)+'</p>'+
 '<label class="ps-btn pri ps-up">'+esc(p.uping?L.pUping:L.pUp)+'<input type="file" id="ps-file" accept="image/*,application/pdf" hidden></label>'+
-(until?'<p class="ps-note">⏳ '+esc(L.pHold.replace("{h}",until))+'</p>':'')+mgr+'<button class="ps-btn ps-can" data-can>'+esc(L.pCan)+'</button>'}
+(until?'<p class="ps-note">⏳ '+esc(L.pHold.replace("{h}",until))+'</p><p class="ps-note x-cd" data-until="'+esc(s.until)+'"></p>':'')+mgr+'<button class="ps-btn ps-can" data-can>'+esc(L.pCan)+'</button>'}
 b.innerHTML=head+h}
 $("ps-x").addEventListener("click",pclose);$("ps-sc").addEventListener("click",pclose);
 $("paychip").addEventListener("click",()=>{const p=payList().find(x=>x.id===$("paychip").dataset.id);if(!p)return;PAY=Object.assign({st:{status:"ordered"}},p);popen()});
@@ -711,15 +787,166 @@ function track(type,bid,ex){if(!SB)return;try{const u=inTg&&tg.initDataUnsafe&&t
 function norm(d){return{contact:typeof d.contact==="string"?d.contact:"",tiers:Array.isArray(d.tiers)?d.tiers:[],addon:d.addon&&d.addon.uz?d.addon:null,brands:Array.isArray(d.brands)?d.brands.filter(b=>b&&b.id&&b.name&&b.uz&&b.ru):[]}}
 function fromSB(){return Promise.all([sbGet("brands?select=id,no,name,tier,market,cat,status,img,mock,palette,uz,ru&order=no"),sbGet("tiers?select=*&order=sort"),sbGet("settings?select=key,value")]).then(([b,t,s])=>{const st={};s.forEach(x=>st[x.key]=x.value);if(!b.length)throw new Error("empty");return norm({contact:st.contact,addon:st.addon,tiers:t,brands:b})})}
 function fromFile(){return fetch("brands.json",{cache:"no-store"}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(norm)}
-function apply(d){data=d;chrome();grid();if(cur){cur=data.brands.find(b=>b.id===cur.id)||null;if(cur)detail()}}
+function apply(d){data=d;newCalc();chrome();grid();xrender();if(cur){cur=data.brands.find(b=>b.id===cur.id)||null;if(cur)detail()}}
 (SB?fromSB().catch(fromFile):fromFile()).then(d=>{apply(d);track("open");$("ccount").textContent=cartN()||"";cloudLoad();payChip();try{if(!localStorage.getItem('lb-tip1')){setTimeout(()=>say(t().cTip),2500);localStorage.setItem('lb-tip1','1')}}catch(e){}const h=location.hash.slice(1);if(h==="create")kopen();else if(h.indexOf("c=")===0)openShared(h.slice(2));else if(h)openBrand(h)}).catch(()=>{$("grid").innerHTML='<p class="empty">'+esc(t().loadErr)+'</p>'});
 function refresh(){if(!SB||document.hidden)return;sbGet("brands?select=id,status&order=no").then(rows=>{let ch=false;const m={};rows.forEach(r=>m[r.id]=r.status);data.brands.forEach(b=>{if(m[b.id]&&m[b.id]!==b.status){b.status=m[b.id];ch=true}});if(ch){grid();if(cur)detail()}}).catch(()=>{})}
 setInterval(refresh,20000);document.addEventListener("visibilitychange",refresh);
+/* ===== Night update: extras ===== */
+const X={
+uz:{how:"Qanday ishlaydi",how1:["Tanlang","Katalogdan brend yoki o'z nomingiz bilan logotip"],how2:["To'lang","Click yoki Payme orqali, chekni ilovaga yuklang"],how3:["Oling","Logotip fayllari va brendbuk — darhol ilovada"],
+sets:"Lenta Print setlari",setsSub:"Logotipingiz bilan tayyor to'plamlar",soon:"Tez kunda",ask:"Narxini so'rash",order:"Buyurtma berish",
+rec:"Siz ko'rganlar",day:"Kun brendi",dayGo:"Ko'rish",
+sort:{"new":"Yangi","cheap":"Arzonroq","dear":"Qimmatroq"},hideSold:"Sotilganlarni yashirish",nb:"Yangi",
+price:"Narx",pr:{all:"Hammasi",p1:"100 000 gacha",p2:"100–150 ming",p3:"150 000 dan"},
+mkName:n=>"«"+n+"» nomi bilan logotip yaratish",
+rib:"Lentada",tagm:"Birkada",sim:"O'xshash brendlar",share:"Ulashish",askq:"Savol berish",shared:"Havola nusxalandi",
+faq:"Ko'p so'raladigan savollar",
+faqs:[["Qanday fayllar beriladi?","Logotip SVG, PDF, EPS va PNG formatlarida, shaffof fonli va bir rangli versiyalari hamda brendbuk (PDF)."],
+["To'lovdan keyin qancha kutaman?","Chekni tekshirgandan so'ng fayllar shu zahoti ilovada va botda paydo bo'ladi."],
+["Nomini o'zgartirsa bo'ladimi?","Ha. Yoqqan dizaynda «Shu dizayn — mening nomim bilan» tugmasini bosing: logotip sizning nomingiz bilan chiziladi."],
+["Brend boshqaga ham sotiladimi?","Yo'q. Har bir brend yagona nusxada: sotilgandan keyin katalogdan olib tashlanadi."],
+["Tovar belgisi sifatida ro'yxatdan o'tkazamanmi?","Tavsiya qilamiz: Intellektual mulk agentligida nomni tekshirib, ro'yxatdan o'tkazing."],
+["Lenta va birkalarni ham shu yerda buyurtma qilsa bo'ladimi?","Ha, Lenta Print 2021 yildan lenta, birka va stikerlarni chop etadi. Menejerga yozing."]],
+trust:"Lenta Print — 2021 yildan lenta, birka va stikerlar ishlab chiqaradi",ig:"Instagram",tgc:"Telegram",call:"Qo'ng'iroq",
+top:"Yuqoriga",soldNote:"Bu brend endi mavjud emas. Pastda o'xshash brendlar bor yoki o'z nomingiz bilan yarating.",hexHint:"Rangni bossangiz, HEX kodi nusxalanadi",hexOk:"nusxalandi",dice:"Tasodifiy nom",tiers:"Darajalar farqi",cnt20:"/20",ideas:"G'oyalar:",total:"Jami",hold:"Bron tugashiga",paidUp:"Brendingizni lentada buyurtma qilish",
+a4h:"O'z brendingizni yarating",a4p:"Nomni yozing — 1 daqiqada 4 ta logotip varianti",a4c:"Yaratish ›",a2go:"Menejerga yozish ›"},
+ru:{how:"Как это работает",how1:["Выберите","Бренд из каталога или логотип с вашим названием"],how2:["Оплатите","Через Click или Payme, чек загрузите в приложении"],how3:["Получите","Файлы логотипа и брендбук — сразу в приложении"],
+sets:"Сеты Lenta Print",setsSub:"Готовые наборы с вашим логотипом",soon:"Скоро",ask:"Узнать цену",order:"Заказать",
+rec:"Вы смотрели",day:"Бренд дня",dayGo:"Смотреть",
+sort:{"new":"Новые","cheap":"Дешевле","dear":"Дороже"},hideSold:"Скрыть проданные",nb:"Новый",
+price:"Цена",pr:{all:"Все",p1:"до 100 000",p2:"100–150 тыс.",p3:"от 150 000"},
+mkName:n=>"Создать логотип с названием «"+n+"»",
+rib:"На ленте",tagm:"На бирке",sim:"Похожие бренды",share:"Поделиться",askq:"Задать вопрос",shared:"Ссылка скопирована",
+faq:"Частые вопросы",
+faqs:[["Какие файлы я получу?","Логотип в SVG, PDF, EPS и PNG, версии на прозрачном фоне и в один цвет, а также брендбук (PDF)."],
+["Сколько ждать после оплаты?","После проверки чека файлы сразу появляются в приложении и в боте."],
+["Можно поменять название?","Да. В понравившемся дизайне нажмите «Этот дизайн — с моим названием»: логотип нарисуется с вашим названием."],
+["Бренд продадут ещё кому-то?","Нет. Каждый бренд в единственном экземпляре: после продажи он уходит из каталога."],
+["Нужно ли регистрировать товарный знак?","Рекомендуем: проверьте и зарегистрируйте название в Агентстве интеллектуальной собственности."],
+["Можно заказать ленты и бирки здесь же?","Да, Lenta Print с 2021 года печатает ленты, бирки и стикеры. Напишите менеджеру."]],
+trust:"Lenta Print — производим ленты, бирки и стикеры с 2021 года",ig:"Instagram",tgc:"Telegram",call:"Позвонить",
+top:"Наверх",soldNote:"Этот бренд уже недоступен. Ниже похожие бренды — или создайте свой с вашим названием.",hexHint:"Нажмите на цвет — HEX-код скопируется",hexOk:"скопирован",dice:"Случайное название",tiers:"Чем отличаются уровни",cnt20:"/20",ideas:"Идеи:",total:"Итого",hold:"До конца брони",paidUp:"Заказать ленты с вашим брендом",
+a4h:"Создайте свой бренд",a4p:"Впишите название — 4 варианта логотипа за минуту",a4c:"Создать ›",a2go:"Написать менеджеру ›"}};
+function XL(){return X[lang==="ru"?"ru":"uz"]}
+const MGR="https://t.me/jamshiderkinov18",IG="https://www.instagram.com/lenta_print.uz/",PHONE="+998947401200";
+function openTgLink(u){try{if(inTg&&tg.openTelegramLink){tg.openTelegramLink(u);return}}catch(e){}openExt(u)}
+
+/* --- sets: only Set Tikuvchi 2 has a real price; the rest are "coming soon" until the owner sets prices --- */
+const SETS=[
+{id:"tikuvchi2",name:"Set Tikuvchi 2",price:285000,live:true,img:"lp-sevara.webp",
+ uz:["10 m lenta","100 birka","5 list stiker","100 ip"],ru:["10 м ленты","100 бирок","5 листов стикеров","100 ниток"]},
+{id:"start",name:"Set Start",live:false,tone:"#F3E7DA",
+ uz:["20 m atlas lenta","50 birka","2 list stiker"],ru:["20 м атласной ленты","50 бирок","2 листа стикеров"]},
+{id:"qadoq",name:"Set Qadoq",live:false,tone:"#E6EEF0",
+ uz:["50 ta paket","10 m qadoq lentasi","3 list stiker"],ru:["50 пакетов","10 м упаковочной ленты","3 листа стикеров"]},
+{id:"bolajon",name:"Set Bolajon",live:false,tone:"#FCE7EE",
+ uz:["10 m yumshoq lenta","100 birka","100 ip","bolalar uslubi"],ru:["10 м мягкой ленты","100 бирок","100 ниток","детский стиль"]},
+{id:"butik",name:"Set Butik",live:false,tone:"#EDE6D6",
+ uz:["Jakkard etiketka 100 ta","Folgali lenta 10 m","100 birka"],ru:["Жаккардовая этикетка 100 шт.","Лента с фольгой 10 м","100 бирок"]}];
+function setsDraw(){const XX=XL(),L=t(),el=$("x-sets");if(!el)return;const k=lang==="ru"?"ru":"uz";
+el.innerHTML='<div class="sec-h"><h2>'+esc(XX.sets)+'</h2><p class="count">'+esc(XX.setsSub)+'</p></div><div class="x-row">'+SETS.map(s=>
+'<div class="x-set'+(s.live?'':' soon')+'">'+(s.img?'<img src="'+esc(s.img)+'" alt="" loading="lazy">':'<div class="x-set-v" style="background:'+s.tone+'"><span>'+esc(s.name.replace("Set ",""))+'</span></div>')+
+'<div class="x-set-b"><b>'+esc(s.name)+'</b><ul>'+s[k].map(i=>'<li>'+esc(i)+'</li>').join("")+'</ul>'+
+(s.live?'<div class="x-set-p">'+esc(money(s.price)+" "+L.cur)+'</div><button data-set="'+s.id+'">'+esc(XX.order)+'</button>':'<div class="x-set-p soon">'+esc(XX.soon)+'</div><button class="ghost" data-set="'+s.id+'">'+esc(XX.ask)+'</button>')+
+'</div></div>').join("")+'</div>'}
+
+/* --- how it works --- */
+function howDraw(){const XX=XL(),el=$("x-how");if(!el)return;
+el.innerHTML='<h2>'+esc(XX.how)+'</h2><ol>'+[XX.how1,XX.how2,XX.how3].map((s,i)=>'<li><i>'+(i+1)+'</i><div><b>'+esc(s[0])+'</b><span>'+esc(s[1])+'</span></div></li>').join("")+'</ol>'}
+
+/* --- recently viewed --- */
+let recent=[];try{recent=JSON.parse(localStorage.getItem('lb-rec')||'[]')}catch(e){}
+function recAdd(id){recent=[id].concat(recent.filter(x=>x!==id)).slice(0,8);try{localStorage.setItem('lb-rec',JSON.stringify(recent))}catch(e){}recDraw()}
+function mini(b){return '<button class="x-mini" data-id="'+esc(b.id)+'">'+pv(b,false)+'<b>'+esc(b.name)+'</b><span>'+esc(b.status==="available"?price(b):(t().st[b.status]||""))+'</span></button>'}
+function recDraw(){const el=$("x-rec");if(!el)return;const list=recent.map(id=>data.brands.find(b=>b.id===id)).filter(Boolean);
+if(list.length<2){el.hidden=true;el.innerHTML="";return}el.hidden=false;
+el.innerHTML='<div class="sec-h"><h2>'+esc(XL().rec)+'</h2></div><div class="x-row">'+list.map(mini).join("")+'</div>'}
+
+/* --- brand of the day: same for everyone on a given date --- */
+function dayDraw(){const el=$("x-day");if(!el)return;const av=data.brands.filter(b=>b.status==="available"&&b.tier!=="custom");if(!av.length){el.hidden=true;return}
+const d=new Date(),seed=d.getFullYear()*1000+d.getMonth()*40+d.getDate(),b=av[seed%av.length],XX=XL();el.hidden=false;
+el.innerHTML='<button class="x-day" data-id="'+esc(b.id)+'"><div class="x-day-i">'+pv(b,false)+'</div><div class="x-day-t"><i>'+esc(XX.day)+'</i><b>'+esc(b.name)+'</b><span>'+esc(b[lang][0])+'</span><em>'+esc(price(b))+'</em><u>'+esc(XX.dayGo)+' ›</u></div></button>'}
+
+/* --- catalog toolbar: sort, price, hide sold --- */
+let xsort="new",xprice="all",xhide=false;try{const s=JSON.parse(localStorage.getItem('lb-tool')||'{}');xsort=s.s||"new";xprice=s.p||"all";xhide=!!s.h}catch(e){}
+function toolSave(){try{localStorage.setItem('lb-tool',JSON.stringify({s:xsort,p:xprice,h:xhide}))}catch(e){}}
+function toolDraw(){const el=$("x-tool");if(!el)return;const XX=XL();
+el.innerHTML='<div class="x-seg">'+Object.keys(XX.sort).map(k=>'<button data-xs="'+k+'" aria-pressed="'+(k===xsort)+'">'+esc(XX.sort[k])+'</button>').join("")+'</div>'+
+'<label class="x-hide"><input type="checkbox" id="x-hide"'+(xhide?' checked':'')+'> '+esc(XX.hideSold)+'</label>';
+const pe=$("x-price");if(pe){pe.innerHTML=Object.keys(XX.pr).map(k=>'<button data-xp="'+k+'" aria-pressed="'+(k===xprice)+'">'+esc(XX.pr[k])+'</button>').join("");}
+const ph=$("t-fprice");if(ph)ph.textContent=XX.price}
+function bnum(b){const x=tierOf(b);return x?x.price:0}
+function xfilter(list){return list.filter(b=>{if(xhide&&b.status==="sold")return false;const p=bnum(b);
+if(xprice==="p1")return p<=100000;if(xprice==="p2")return p>100000&&p<=150000;if(xprice==="p3")return p>150000;return true})}
+function xsortf(a,b){const s=(a.status==="sold")-(b.status==="sold");if(s)return s;if(xsort==="cheap")return bnum(a)-bnum(b)||b.no-a.no;if(xsort==="dear")return bnum(b)-bnum(a)||b.no-a.no;return b.no-a.no}
+let newCut=0;function isNew(b){return b.no>=newCut&&b.status==="available"}
+function newCalc(){const ns=data.brands.map(b=>b.no).sort((a,b)=>b-a);newCut=ns.length>12?ns[11]:Infinity}
+
+/* --- detail extras: ribbon + tag mockups, similar brands, share, ask, FAQ --- */
+function detailX(){const b=cur;if(!b)return"";const XX=XL(),img=b.img&&okImg(b.img)?esc(b.img):"";
+const bg=Array.isArray(b.palette)&&b.palette[0]?col(b.palette[0]):"#F5EFE6";
+const rib=img?'<div class="blk"><h3>'+esc(b.mock&&okImg(b.mock)?XX.rib:XX.rib+' · '+XX.tagm)+'</h3><div class="x-mock" style="--rb:'+bg+'"><div class="x-rib"><div class="x-rib-s">'+Array.from({length:8},()=>'<span><img src="'+img+'" alt=""></span>').join("")+'</div></div>'+(b.mock&&okImg(b.mock)?'':'<div class="x-tag"><i></i><span><img src="'+img+'" alt=""></span></div>')+'</div></div>':"";
+const sim=data.brands.filter(o=>o.id!==b.id&&o.cat===b.cat&&o.status==="available").slice(0,8);
+const simH=sim.length?'<div class="blk"><h3>'+esc(XX.sim)+'</h3><div class="x-row">'+sim.map(mini).join("")+'</div></div>':"";
+const soldN=b.status!=="available"?'<p class="x-sold">'+esc(XX.soldNote)+'</p>':"";const act=soldN+'<div class="x-act"><button data-xshare>'+esc(XX.share)+'</button><button data-xask>'+esc(XX.askq)+'</button></div>';
+const tl=data.tiers.filter(o=>o.id!=="custom");const cmp=tl.length>1?'<div class="blk"><h3>'+esc(XX.tiers)+'</h3><div class="x-tiers">'+tl.map(o=>'<button type="button" data-up="'+esc(o.id)+'" class="'+(o.id===b.tier?'on':'')+'"><b>'+esc(o[lang][0])+'</b><span>'+esc(money(o.price)+" "+t().cur)+'</span><small>'+esc(o[lang][1]||"")+'</small></button>').join("")+'</div></div>':"";
+return rib+act+cmp+simH}
+function faqHtml(){const XX=XL();return '<h2>'+esc(XX.faq)+'</h2>'+XX.faqs.map(f=>'<details><summary>'+esc(f[0])+'</summary><p>'+esc(f[1])+'</p></details>').join("")}
+function footDraw(){const el=$("x-foot");if(!el)return;const XX=XL();
+el.innerHTML='<div class="x-faq">'+faqHtml()+'</div><div class="x-trust"><b>'+esc(XX.trust)+'</b><div><button data-xl="ig">'+esc(XX.ig)+'</button><button data-xl="tg">'+esc(XX.tgc)+'</button><a href="tel:'+PHONE+'">'+esc(XX.call)+'</a></div></div><p class="x-ver">Tayyor brendlar × Lenta Print · v2026.12.23</p>'}
+
+/* --- constructor name ideas --- */
+const IDEAS={women:["Nafis","Oydin","Gulnoz","Zarafshon","Lolaxon"],men:["Bahodir","Qat'iyat","Shohona","Arslon"],kids:["Bolajon","Quvnoq","Kichkintoy","Shirintoy"],
+beauty:["Jilo","Sof","Nurafshon","Gulchehra"],food:["Shirin","Tandir","Mazali","Novvot"],handmade:["Ipak","Naqsh","Kashta","Hunar"],sport:["Shijoat","G'olib","Kuch"],other:["Yulduz","Oltin","Baraka","Ilhom"]};
+function ideasDraw(){const el=$("x-ideas");if(!el)return;if(typeof KB!=="undefined"&&KB){el.innerHTML="";return}const c=(typeof kcat!=="undefined"&&kcat)||"other";
+el.innerHTML='<span>'+esc(XL().ideas)+'</span>'+(IDEAS[c]||IDEAS.other).map(n=>'<button type="button" data-xi="'+esc(n)+'">'+esc(n)+'</button>').join("")+'<button type="button" data-xdice aria-label="'+esc(XL().dice)+'">🎲</button>'}
+
+/* --- constructor: counter, remember name, Enter = go --- */
+(function(){const i=$("kf-name");if(!i)return;const c=document.createElement("small");c.className="x-cnt";i.insertAdjacentElement("afterend",c);
+const up=()=>{c.textContent=i.value.length+"/20"};i.addEventListener("input",()=>{up();try{localStorage.setItem("lb-kname",i.value)}catch(e){}});
+i.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();i.blur();const g=$("kgo");if(g&&!g.disabled)g.click()}});
+try{const v=localStorage.getItem("lb-kname");if(v&&!i.value){i.value=v}}catch(e){}up()})();
+/* search: Enter hides keyboard, clear button */
+(function(){const qi=$("q");if(!qi)return;qi.addEventListener("keydown",e=>{if(e.key==="Enter")qi.blur()});
+const cb=document.createElement("button");cb.type="button";cb.className="x-qclr";cb.textContent="×";cb.hidden=true;cb.setAttribute("aria-label","×");qi.insertAdjacentElement("afterend",cb);
+qi.addEventListener("input",()=>{cb.hidden=!qi.value});cb.addEventListener("click",()=>{qi.value="";q="";cb.hidden=true;grid();qi.focus()})})();
+/* --- back to top --- */
+let topT;window.addEventListener("scroll",()=>{clearTimeout(topT);topT=setTimeout(()=>{const b=$("x-top");if(b)b.hidden=window.scrollY<1400},80)},{passive:true});
+
+/* --- one render hook --- */
+function xrender(){newCalc();const al=$("ad-logos");if(al&&!al.childElementCount){const im=data.brands.filter(b=>b.status==="available"&&b.img&&okImg(b.img)).slice(0,4);al.innerHTML=im.map(b=>'<img src="'+esc(b.img)+'" alt="">').join("")}howDraw();setsDraw();recDraw();dayDraw();toolDraw();footDraw();ideasDraw();const tp=$("x-top");if(tp)tp.setAttribute("aria-label",XL().top)}
+
+document.addEventListener("click",e=>{
+const XX=XL();let el;
+if((el=e.target.closest("[data-xs]"))){xsort=el.dataset.xs;track("filter","sort",{v:xsort});toolSave();toolDraw();grid();hap();return}
+if((el=e.target.closest("[data-xp]"))){xprice=el.dataset.xp;track("filter","price",{v:xprice});toolSave();toolDraw();grid();hap();return}
+if((el=e.target.closest(".x-mini,.x-day"))&&el.dataset.id){if(cur)closeBrand();openBrand(el.dataset.id);return}
+if((el=e.target.closest("[data-set]"))){const s=SETS.find(z=>z.id===el.dataset.set);track("set",null,{set:el.dataset.set});
+openTgLink(MGR);return}
+if(e.target.closest("[data-xshare]")&&cur){const u="https://jamshider18-pixel.github.io/lenta-brands/#"+cur.id,txt=cur.name+" — "+cur[lang][0];track("share",cur.id);
+try{if(inTg&&tg.openTelegramLink){tg.openTelegramLink("https://t.me/share/url?url="+encodeURIComponent(u)+"&text="+encodeURIComponent(txt));return}}catch(x){}
+try{navigator.clipboard.writeText(u).then(()=>say(XX.shared))}catch(x){}return}
+if(e.target.closest("[data-xask]")){track("ask",cur&&cur.id);openTgLink(MGR);return}
+if((el=e.target.closest("[data-xl]"))){if(el.dataset.xl==="ig")openExt(IG);else openTgLink(MGR);return}
+if((el=e.target.closest("[data-xi]"))){const i=$("kf-name");if(i){i.value=el.dataset.xi;i.dispatchEvent(new Event("input",{bubbles:true}));i.focus()}hap();return}
+if((el=e.target.closest("[data-xmk]"))){kopen();const i=$("kf-name");if(i){i.value=el.dataset.xmk;i.dispatchEvent(new Event("input",{bubbles:true}))}return}
+if((el=e.target.closest("[data-hex]"))){const h=el.dataset.hex;try{navigator.clipboard.writeText(h).then(()=>say(h+" "+XX.hexOk),()=>say(h))}catch(x){say(h)}hap();return}
+if(e.target.closest("[data-xdice]")){const c=(typeof kcat!=="undefined"&&kcat)||"other",pool=(IDEAS[c]||[]).concat(IDEAS.other),i=$("kf-name");if(i){i.value=pool[Math.floor(Math.random()*pool.length)];i.dispatchEvent(new Event("input",{bubbles:true}))}hap();return}
+if(e.target.closest("#x-top")){window.scrollTo({top:0,behavior:"smooth"});return}
+if(e.target.closest("[data-xpaid]")){track("upsell_app",null,{});openTgLink(MGR);return}
+});
+$("freset").addEventListener("click",()=>{xprice="all";toolSave();toolDraw();grid()});
+document.addEventListener("change",e=>{if(e.target.id==="x-hide"){xhide=e.target.checked;toolSave();grid();hap()}});
+document.addEventListener("keydown",e=>{if(e.key!=="Escape")return;if($("psheet")&&$("psheet").hasAttribute("data-open"))pclose();else if($("csheet")&&$("csheet").hasAttribute("data-open"))$("cs-x").click();else if($("kform").hasAttribute("data-open"))kclose();else if(cur)closeBrand()});
+/* hold countdown in the payment sheet */
+setInterval(()=>{const el=document.querySelector("[data-until]");if(!el)return;const ms=new Date(el.dataset.until)-Date.now();if(ms<=0){el.textContent="";return}
+const h=Math.floor(ms/3600e3),m=Math.floor(ms%3600e3/60e3);el.textContent="⏳ "+XL().hold+": "+h+":"+String(m).padStart(2,"0")},15000);
+
 }
 </script>
 <script>
-var AD={uz:{a1h:"Logotipingiz bilan lentalar",a1p:"Atlas lenta, oltin va kumush folga — 20 metrdan",a2p:"10 m lenta · 100 birka · 5 list stiker · 100 ip",a2c:"285 000 so'm",a3h:"Brendingiz uchun lenta va birka",a3p:"Individual buyurtmalar · dillerlar uchun maxsus narx",adGo:"Instagram'da ko'rish ›"},
-ru:{a1h:"Ленты с вашим логотипом",a1p:"Атласная лента, золотая и серебряная фольга — от 20 метров",a2p:"10 м ленты · 100 бирок · 5 листов стикеров · 100 ниток",a2c:"285 000 сум",a3h:"Ленты и бирки для вашего бренда",a3p:"Индивидуальные заказы · спеццена для дилеров",adGo:"Смотреть в Instagram ›"}};
+var AD={uz:{a1h:"Logotipingiz bilan lentalar",a1p:"Atlas lenta, oltin va kumush folga — 20 metrdan",a2p:"10 m lenta · 100 birka · 5 list stiker · 100 ip",a2c:"285 000 so'm",a3h:"Brendingiz uchun lenta va birka",a3p:"Individual buyurtmalar · dillerlar uchun maxsus narx",adGo:"Instagram'da ko'rish ›",a2go:"Menejerga yozish ›",a4h:"O'z brendingizni yarating",a4p:"Nomni yozing — 1 daqiqada 4 ta logotip varianti",a4c:"Yaratish ›"},
+ru:{a1h:"Ленты с вашим логотипом",a1p:"Атласная лента, золотая и серебряная фольга — от 20 метров",a2p:"10 м ленты · 100 бирок · 5 листов стикеров · 100 ниток",a2c:"285 000 сум",a3h:"Ленты и бирки для вашего бренда",a3p:"Индивидуальные заказы · спеццена для дилеров",adGo:"Смотреть в Instagram ›",a2go:"Написать менеджеру ›",a4h:"Создайте свой бренд",a4p:"Впишите название — 4 варианта логотипа за минуту",a4c:"Создать ›"}};
 function adTxt(){if(!window.AD)return;const L=AD[document.documentElement.lang==="ru"?"ru":"uz"];document.querySelectorAll("#ad [data-t]").forEach(e=>{e.textContent=L[e.dataset.t]||""})}
 adTxt();
 (function(){const el=document.getElementById("ad");if(!el)return;const sl=[...el.querySelectorAll(".ad-s")],bars=document.getElementById("adbars"),D=5200;let i=0,tm=null,x0=null;
@@ -728,8 +955,10 @@ const red=matchMedia("(prefers-reduced-motion:reduce)").matches;
 function go(n){i=(n+sl.length)%sl.length;sl.forEach((s,k)=>{s.classList.remove("on");void s.offsetWidth;s.classList.toggle("on",k===i)});
 bs.forEach((b,k)=>{b.className="";void b.offsetWidth;b.className=k<i?"done":k===i?"on":""});clearTimeout(tm);if(!red)tm=setTimeout(()=>go(i+1),D)}
 el.addEventListener("touchstart",e=>{x0=e.touches[0].clientX},{passive:true});
-el.addEventListener("touchend",e=>{if(x0==null)return;const dx=e.changedTouches[0].clientX-x0;x0=null;if(Math.abs(dx)>40){el.dataset.sw="1";go(i+(dx<0?1:-1))}},{passive:true});
-const open=()=>{if(el.dataset.sw){delete el.dataset.sw;return}try{(window.Telegram&&Telegram.WebApp&&Telegram.WebApp.HapticFeedback)&&Telegram.WebApp.HapticFeedback.impactOccurred("light")}catch(e){}openExt("https://www.instagram.com/lenta_print.uz/")};
+el.addEventListener("touchend",e=>{if(x0==null)return;const dx=e.changedTouches[0].clientX-x0;x0=null;if(Math.abs(dx)>40){el.dataset.sw="1";go(i+(dx<0?1:-1))}else if(!red){clearTimeout(tm);tm=setTimeout(()=>go(i+1),D)}},{passive:true});
+const open=()=>{if(el.dataset.sw){delete el.dataset.sw;return}try{(window.Telegram&&Telegram.WebApp&&Telegram.WebApp.HapticFeedback)&&Telegram.WebApp.HapticFeedback.impactOccurred("light")}catch(e){}const a=sl[i].dataset.act;
+if(a==="k"&&window.kopen){kopen();return}if(a==="mgr"){const u="https://t.me/jamshiderkinov18";try{if(Telegram.WebApp.openTelegramLink){Telegram.WebApp.openTelegramLink(u);return}}catch(e){}openExt(u);return}openExt("https://www.instagram.com/lenta_print.uz/")};
+el.addEventListener("touchstart",()=>clearTimeout(tm),{passive:true});
 el.addEventListener("click",open);el.addEventListener("keydown",e=>{if(e.key==="Enter")open()});
 document.addEventListener("visibilitychange",()=>{if(document.hidden)clearTimeout(tm);else go(i)});
 go(0)})();
