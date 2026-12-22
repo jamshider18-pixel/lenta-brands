@@ -305,6 +305,7 @@ main{padding:26px 18px 48px}
 .ps-btn.pri{background:var(--brand);border-color:var(--brand);color:#fff}
 .ps-wait{display:flex;align-items:center;gap:10px;padding:18px 4px;font-size:15px;color:var(--ink)}
 .kspin{width:18px;height:18px;border-radius:50%;border:2.5px solid var(--line);border-top-color:var(--brand);animation:kspin .8s linear infinite}@keyframes kspin{to{transform:rotate(360deg)}}
+.ps-can{background:none!important;border:0!important;color:var(--mist)!important;text-decoration:underline;font-weight:600}
 #paychip{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:12;border:0;border-radius:22px;min-height:44px;padding:0 18px;background:var(--ink);color:var(--bg);font:700 14px Manrope,sans-serif;box-shadow:0 6px 20px rgba(0,0,0,.25)}#paychip[hidden]{display:none}
 </style>
 </head>
@@ -644,13 +645,13 @@ p2:"2. Chekni yuklang",p2b:"To'lov chekining skrinshotini tanlang.",pUp:"📎 Ch
 pChk:"Chek tekshirilmoqda 🔎",pChk2:"Odatda 15–30 daqiqa (ish vaqtida). Ilovani yopishingiz mumkin — tasdiqlangach fayllar shu yerda va botda bo'ladi.",
 pPaid:"To'lov qabul qilindi 🎉",pPaid2:"Brend endi sizniki. Fayllarni yuklab oling — ular botga ham yuborildi.",pBook:"📘 Brendbuk (PDF)",pZip:"🗂 Barcha fayllar (ZIP)",
 pBad:"⚠️ Chek tasdiqlanmadi: summa yoki qabul qiluvchi mos emas. To'g'ri chekni qayta yuklang.",pErr:"Ariza ochilmadi. Qayta urinib ko'ring yoki menejerga yozing.",pSold:"Bu brend hozirgina bron qilindi yoki sotildi. Boshqasini tanlang.",
-pExp:"Bron muddati tugadi. Brendni qaytadan tanlang.",pMgr:"💬 Menejer",pChip:"🧾 To'lovni davom ettirish",pFile:"Fayl 10 MB dan katta bo'lmasin.",pLimit:"Sizda allaqachon 2 ta faol bron bor. Avval ulardan birini to'lang yoki menejerga yozing.",ksame:"Bu nom asl brend nomiga juda o'xshash. O'zingizning boshqa nomingizni yozing."});
+pExp:"Bron muddati tugadi. Brendni qaytadan tanlang.",pCan:"Arizani bekor qilish",pCanQ:"Arizani bekor qilasizmi? Brend yana sotuvga qaytadi.",pCaned:"Ariza bekor qilindi. Brend yana sotuvda.",pMgr:"💬 Menejer",pChip:"🧾 To'lovni davom ettirish",pFile:"Fayl 10 MB dan katta bo'lmasin.",pLimit:"Sizda allaqachon 2 ta faol bron bor. Avval ulardan birini to'lang yoki menejerga yozing.",ksame:"Bu nom asl brend nomiga juda o'xshash. O'zingizning boshqa nomingizni yozing."});
 Object.assign(T.ru,{pH:"Оплата",pNo:"Заявка №",pMaking:"Оформляем заявку…",p1:"1. Переведите на карту",p1b:"Оплатите в Click или Payme — скопируйте номер карты и сумму.",pCard:"Номер карты",pSum:"Сумма",pCopy:"Копировать",pCopied:"Скопировано ✓",
 p2:"2. Загрузите чек",p2b:"Выберите скриншот чека об оплате.",pUp:"📎 Выбрать скриншот чека",pUping:"Загружаем…",pHold:"Бренд забронирован за вами до {h}.",
 pChk:"Чек на проверке 🔎",pChk2:"Обычно 15–30 минут в рабочее время. Можно закрыть приложение — после подтверждения файлы будут здесь и в боте.",
 pPaid:"Оплата получена 🎉",pPaid2:"Бренд теперь ваш. Скачайте файлы — они также отправлены в бот.",pBook:"📘 Брендбук (PDF)",pZip:"🗂 Все файлы (ZIP)",
 pBad:"⚠️ Чек не подтверждён: сумма или получатель не совпадают. Загрузите правильный чек.",pErr:"Не удалось оформить заявку. Попробуйте ещё раз или напишите менеджеру.",pSold:"Этот бренд только что забронировали или продали. Выберите другой.",
-pExp:"Срок брони истёк. Выберите бренд заново.",pMgr:"💬 Менеджер",pChip:"🧾 Продолжить оплату",pFile:"Файл должен быть не больше 10 МБ.",pLimit:"У вас уже 2 активные брони. Сначала оплатите одну из них или напишите менеджеру.",ksame:"Это название слишком похоже на исходный бренд. Введите своё, другое название."});
+pExp:"Срок брони истёк. Выберите бренд заново.",pCan:"Отменить заявку",pCanQ:"Отменить заявку? Бренд снова появится в продаже.",pCaned:"Заявка отменена. Бренд снова в продаже.",pMgr:"💬 Менеджер",pChip:"🧾 Продолжить оплату",pFile:"Файл должен быть не больше 10 МБ.",pLimit:"У вас уже 2 активные брони. Сначала оплатите одну из них или напишите менеджеру.",ksame:"Это название слишком похоже на исходный бренд. Введите своё, другое название."});
 let PAY=null,payT=null;
 function payList(){try{return JSON.parse(localStorage.getItem('lb-pay')||'[]')}catch(e){return[]}}
 function paySave(p){try{const l=payList().filter(x=>x.id!==p.id);l.unshift({id:p.id,name:p.name,img:p.img,price:p.price,t:p.t||Date.now(),done:!!p.done});localStorage.setItem('lb-pay',JSON.stringify(l.slice(0,10)))}catch(e){}payChip()}
@@ -676,7 +677,8 @@ let h="";const os=s.ostatus;
 if(s.status==="new")h='<p class="ps-wait"><span class="kspin"></span>'+esc(L.pMaking)+'</p>';
 else if(s.status==="error")h='<p class="ps-warn">'+esc(s.err==="sold"?L.pSold:s.err==="limit"?L.pLimit:L.pErr)+'</p>'+mgr;
 else if(s.status==="paid"){const f=s.files||{};h='<h4 class="ps-ok">'+esc(L.pPaid)+'</h4><p class="ps-note">'+esc(L.pPaid2)+'</p>'+(f.pdf?'<button class="ps-btn pri" data-dl="'+esc(f.pdf)+'">'+esc(L.pBook)+'</button>':'')+(f.zip?'<button class="ps-btn" data-dl="'+esc(f.zip)+'">'+esc(L.pZip)+'</button>':'')}
-else if(os==="expired"||os==="cancelled")h='<p class="ps-warn">'+esc(L.pExp)+'</p>'+mgr;
+else if(s.status==="cancel"||s.status==="cancelled"){h='<p class="ps-note">'+esc(L.pCaned)+'</p>';if(!p.done){p.done=true;paySave(p)}}
+else if(os==="expired"||os==="cancelled"){h='<p class="ps-warn">'+esc(L.pExp)+'</p>'+mgr;if(!p.done){p.done=true;paySave(p)}}
 else if(s.status==="receipt"||s.status==="checking")h='<h4 class="ps-ok">'+esc(L.pChk)+'</h4><p class="ps-note">'+esc(L.pChk2)+'</p>'+mgr;
 else{const digits=(s.card||"").replace(/\D/g,"");const until=s.until?new Date(s.until).toLocaleString(lang==="ru"?"ru-RU":"uz-UZ",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"}):"";
 h=(s.status==="badrcpt"?'<p class="ps-warn">'+esc(L.pBad)+'</p>':'')+
@@ -686,11 +688,11 @@ h=(s.status==="badrcpt"?'<p class="ps-warn">'+esc(L.pBad)+'</p>':'')+
 '<div class="ps-apps"><button data-app="click">🔵 Click</button><button data-app="payme">🟢 Payme</button></div>'+
 '<h4>'+esc(L.p2)+'</h4><p class="ps-note">'+esc(L.p2b)+'</p>'+
 '<label class="ps-btn pri ps-up">'+esc(p.uping?L.pUping:L.pUp)+'<input type="file" id="ps-file" accept="image/*,application/pdf" hidden></label>'+
-(until?'<p class="ps-note">⏳ '+esc(L.pHold.replace("{h}",until))+'</p>':'')+mgr}
+(until?'<p class="ps-note">⏳ '+esc(L.pHold.replace("{h}",until))+'</p>':'')+mgr+'<button class="ps-btn ps-can" data-can>'+esc(L.pCan)+'</button>'}
 b.innerHTML=head+h}
 $("ps-x").addEventListener("click",pclose);$("ps-sc").addEventListener("click",pclose);
 $("paychip").addEventListener("click",()=>{const p=payList().find(x=>x.id===$("paychip").dataset.id);if(!p)return;PAY=Object.assign({st:{status:"ordered"}},p);popen()});
-$("ps-body").addEventListener("click",e=>{const L=t();const c=e.target.closest("[data-cp]");if(c){copyTxt(c.dataset.cp,c);return}
+$("ps-body").addEventListener("click",e=>{const L=t();if(e.target.closest("[data-can]")&&PAY){const go=async ok=>{if(!ok||!PAY)return;try{await rpc("app_order_cancel",{p_id:PAY.id});PAY.st=Object.assign({},PAY.st,{status:"cancel"});PAY.done=true;paySave(PAY);hap();pdraw()}catch(x){say(L.pErr)}};if(tg&&typeof tg.showConfirm==="function"&&inTg){try{tg.showConfirm(L.pCanQ,go);return}catch(x){}}go(window.confirm(L.pCanQ));return}const c=e.target.closest("[data-cp]");if(c){copyTxt(c.dataset.cp,c);return}
 const a=e.target.closest("[data-app]");if(a){track("book","pay-"+a.dataset.app);openExt("https://jamshider18-pixel.github.io/lenta-brands/pay.html?l="+lang+"&app="+a.dataset.app);return}
 const d=e.target.closest("[data-dl]");if(d){openExt(d.dataset.dl);return}
 if(e.target.closest("[data-mgr]")){const u="https://t.me/jamshiderkinov18";if(inTg&&tg.openTelegramLink)tg.openTelegramLink(u);else window.open(u,"_blank")}});
